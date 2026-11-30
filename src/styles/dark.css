@@ -1,0 +1,248 @@
+/* =====================================================================
+   TRYB NOC (ciemny wygląd strony)
+   ---------------------------------------------------------------------
+   Działa, gdy <html> ma klasę "dark". Klasę ustawia skrypt w BaseLayout.astro
+   (Auto = jak w urządzeniu gościa, albo ręcznie: Dzień / Noc w nagłówku).
+
+   Zasada: komponenty zostają bez zmian, a ten plik podmienia ich jasne kolory
+   na nocne. Gdy dodasz na stronie NOWY kolor (np. bg-[#abcdef]), dopisz tu jego
+   nocny odpowiednik, inaczej w nocy zostanie jasny.
+
+   Paleta nocy:
+   tło strony        #111411   karty / sekcje    #1A1E1B   szare pola  #232824
+   ramki             #343B35   tekst główny      #E8EBE8   tekst drugi #B0B7B1
+   zieleń (tekst)    #7CC893   zieleń (tło pól)  #1E3326   pomarańcz   #F0A066
+   Przyciski z pełną zielenią (#2F6940) zostają bez zmian.
+
+   Formularz rezerwacji Bookero i mapa Google zostają jasne (to zewnętrzne okna).
+   ===================================================================== */
+
+html.dark {
+  color-scheme: dark;
+}
+
+html.dark body {
+  background-color: #111411;
+  color: #e8ebe8;
+}
+
+/* ---------- Tła ---------- */
+html.dark .bg-white {
+  background-color: #1a1e1b;
+}
+html.dark .bg-\[\#F7F7F7\],
+html.dark .bg-\[\#f4f4f4\],
+html.dark .bg-gray-200 {
+  background-color: #232824;
+}
+html.dark .bg-\[\#E8F2EA\] {
+  background-color: #1e3326;
+}
+html.dark .bg-\[\#FBEFE6\] {
+  background-color: #3a2a1e;
+}
+html.dark .bg-\[\#362e27\] {
+  background-color: #2b241e;
+}
+html.dark .bg-brand-black {
+  background-color: #e8ebe8; /* linie ikony menu (hamburger) */
+}
+html.dark .bg-\[\#323131\] {
+  background-color: #0b0d0b; /* stopka */
+}
+
+/* Tła po najechaniu */
+html.dark .hover\:bg-gray-100:hover,
+html.dark .hover\:bg-gray-300:hover,
+html.dark .hover\:bg-\[\#EFEFEF\]:hover {
+  background-color: #2a302b;
+}
+html.dark .hover\:bg-\[\#F7F7F7\]:hover {
+  background-color: #232824;
+}
+html.dark .hover\:bg-\[\#E8F2EA\]:hover {
+  background-color: #1e3326;
+}
+html.dark .hover\:bg-white:hover {
+  background-color: #e8ebe8;
+}
+html.dark .hover\:bg-white\/90:hover {
+  background-color: #232824;
+}
+
+/* ---------- Tekst ---------- */
+html.dark .text-brand-black,
+html.dark .text-\[\#131212\],
+html.dark .text-\[\#2c2c2c\],
+html.dark .text-\[\#272727\],
+html.dark .text-gray-800 {
+  color: #e8ebe8;
+}
+html.dark .text-\[\#444\],
+html.dark .text-\[\#555\],
+html.dark .text-\[\#666\],
+html.dark .text-\[\#777\],
+html.dark .text-\[\#5f6368\],
+html.dark .text-gray-600 {
+  color: #b0b7b1;
+}
+html.dark .text-gray-400 {
+  color: #8a918b;
+}
+html.dark .text-\[\#ccc\] {
+  color: #4a524b; /* puste gwiazdki */
+}
+
+/* Zieleń jako kolor tekstu i linków: jaśniejsza, żeby była czytelna na ciemnym tle */
+html.dark .text-brand-green,
+html.dark .text-\[\#2F6940\],
+html.dark .hover\:text-brand-green:hover,
+html.dark .hover\:text-\[\#2F6940\]:hover,
+html.dark .group:hover .group-hover\:text-brand-green {
+  color: #7cc893;
+}
+/* …ale na pełnozielonym przycisku tekst zostaje biały */
+html.dark .bg-\[\#2F6940\].text-white,
+html.dark .bg-brand-green.text-white {
+  color: #fff;
+}
+
+/* Pomarańcz (etykieta oferty, przycisk Cennik) */
+html.dark .text-\[\#B5550E\] {
+  color: #f0a066;
+}
+html.dark .hover\:text-white:hover {
+  color: #fff;
+}
+html.dark .hover\:text-\[\#2c2c2c\]:hover,
+html.dark .hover\:text-gray-800:hover {
+  color: #111411;
+}
+html.dark .hover\:text-gray-600:hover {
+  color: #e8ebe8;
+}
+
+/* Menu mobilne ma własne zielone tło: przyciski „Rezerwuj teraz” i języków zostają w nim białe jak w dzień */
+html.dark #mobileContactMenu .bg-white {
+  background-color: #fff;
+}
+html.dark #mobileContactMenu .text-\[\#2F6940\] {
+  color: #2f6940;
+}
+html.dark #mobileContactMenu .hover\:bg-white\/90:hover {
+  background-color: rgba(255, 255, 255, 0.9);
+}
+
+/* ---------- Ramki ---------- */
+html.dark .border-\[\#ccc\],
+html.dark .border-\[\#e5e5e5\],
+html.dark .border-\[\#e0e0e0\],
+html.dark .border-\[\#ddd\],
+html.dark .border-\[\#eee\],
+html.dark .border-gray-200,
+html.dark .border-gray-300 {
+  border-color: #343b35;
+}
+html.dark .border-\[\#bbb\] {
+  border-color: #4a524b;
+}
+html.dark .border-\[\#B9D4BF\] {
+  border-color: #2e4a36;
+}
+html.dark .border-\[\#B5550E\] {
+  border-color: #c9783a;
+}
+html.dark .border-white {
+  border-color: #1a1e1b; /* białe linie między komórkami tabel */
+}
+html.dark .hover\:border-\[\#2F6940\]:hover,
+html.dark .hover\:border-brand-green:hover {
+  border-color: #7cc893;
+}
+
+/* ---------- Ikony rysowane w kodzie (kolor w atrybucie stroke) ---------- */
+html.dark svg[stroke='#2F6940'] {
+  stroke: #7cc893;
+}
+html.dark svg[stroke='#B5550E'] {
+  stroke: #f0a066;
+}
+html.dark .before\:bg-\[\#2F6940\]::before {
+  background-color: #7cc893; /* kropki w ramkach „Dobrze wiedzieć” */
+}
+
+/* ---------- Słowa ze zdjęciem (dymki) ---------- */
+html.dark .img-hint__trigger {
+  text-decoration-color: #7cc893;
+}
+html.dark .img-hint__trigger:hover,
+html.dark .img-hint__trigger[aria-expanded='true'] {
+  color: #7cc893;
+}
+html.dark .img-hint--on-dark .img-hint__trigger {
+  text-decoration-color: currentColor;
+}
+html.dark .img-hint--on-dark .img-hint__trigger:hover,
+html.dark .img-hint--on-dark .img-hint__trigger[aria-expanded='true'] {
+  color: inherit;
+}
+html.dark .img-hint__pop {
+  background: #232824;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.6);
+  color: #e8ebe8;
+}
+html.dark .img-hint__pop::after {
+  border-top-color: #232824;
+}
+html.dark .img-hint__pop--below::after {
+  border-top-color: transparent;
+  border-bottom-color: #232824;
+}
+
+/* ---------- Cień pod przyklejonym nagłówkiem ---------- */
+html.dark [class*='shadow-[0px_4px_8px_rgba'] {
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.6);
+}
+
+/* ---------- Regulamin, polityka prywatności, RODO ---------- */
+html.dark .prose {
+  --tw-prose-body: #c9cfca;
+  --tw-prose-headings: #e8ebe8;
+  --tw-prose-links: #7cc893;
+  --tw-prose-bold: #e8ebe8;
+  --tw-prose-bullets: #7cc893;
+  --tw-prose-counters: #7cc893;
+  --tw-prose-quotes: #e8ebe8;
+  --tw-prose-quote-borders: #7cc893;
+  --tw-prose-hr: #343b35;
+  --tw-prose-th-borders: #343b35;
+  --tw-prose-td-borders: #343b35;
+}
+html.dark .prose h2,
+html.dark .prose h3,
+html.dark .prose strong {
+  color: #e8ebe8;
+}
+html.dark .prose h2 {
+  border-bottom-color: #343b35;
+}
+html.dark .prose a:hover {
+  color: #a6dcb5;
+}
+html.dark .prose li::marker {
+  color: #7cc893;
+}
+
+/* ---------- Baner cookies ---------- */
+html.dark #cookie-banner,
+html.dark #cookie-preferences-modal .bg-white {
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.6);
+}
+
+/* ---------- Logotypy portali pod opiniami ---------- */
+/* Booking.com i AlohaCamp mają ciemne logo, w nocy pokazujemy je w wersji białej. Airbnb (czerwone) zostaje. */
+html.dark img[src*='booking_logo'],
+html.dark img[src*='aloha_logo'] {
+  filter: brightness(0) invert(1);
+  opacity: 0.92;
+}

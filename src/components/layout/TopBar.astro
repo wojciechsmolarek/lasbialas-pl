@@ -2,6 +2,7 @@
 import { useTranslations } from '../../i18n/utils';
 import { Picture } from 'astro:assets';
 import lasbialasLogo from '../../assets/images/lasbialas.png';
+import lasbialasLogoWhite from '../../assets/images/lasbialas-white.png';
 import cart from '../../assets/images/cart.png';
 
 interface Props {
@@ -29,6 +30,9 @@ const m = {
     reserveNow: 'Rezerwuj teraz',
     guide: 'Przewodnik',
     guideHref: '/info/',
+    theme: 'Wygląd strony',
+    themeModes: { auto: 'Auto', light: 'Dzień', dark: 'Noc' },
+    themeAutoHint: 'jak w urządzeniu',
     items: [
       { id: 'terminy', label: 'Wolne terminy' },
       { id: 'domki', label: 'Domki' },
@@ -49,6 +53,9 @@ const m = {
     reserveNow: 'Book now',
     guide: 'Guest guide',
     guideHref: '/info/en/',
+    theme: 'Appearance',
+    themeModes: { auto: 'Auto', light: 'Day', dark: 'Night' },
+    themeAutoHint: 'as on your device',
     items: [
       { id: 'terminy', label: 'Availability' },
       { id: 'domki', label: 'Cottages' },
@@ -69,6 +76,9 @@ const m = {
     reserveNow: 'Jetzt reservieren',
     guide: 'Gästeinfo',
     guideHref: '/info/de/',
+    theme: 'Darstellung',
+    themeModes: { auto: 'Auto', light: 'Tag', dark: 'Nacht' },
+    themeAutoHint: 'wie auf dem Gerät',
     items: [
       { id: 'terminy', label: 'Freie Termine' },
       { id: 'domki', label: 'Ferienhäuser' },
@@ -88,6 +98,14 @@ const icon = {
   mail: '<rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>',
   instagram: '<rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><path d="M17.5 6.5h.01"/>',
 };
+// Ikony trybu wyglądu: Auto (pół koła), Dzień (słońce), Noc (księżyc)
+const themeIcon = {
+  auto: '<circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/>',
+  light: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>',
+  dark: '<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>',
+};
+const themeOrder = ['auto', 'light', 'dark'] as const;
+
 const svgAttrs = { 'aria-hidden': 'true', viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', 'stroke-width': '1.75', 'stroke-linecap': 'round', 'stroke-linejoin': 'round' };
 
 // Na stronie głównej sam #kotwica, na podstronach adres strony głównej + #kotwica
@@ -100,12 +118,40 @@ const anchorHref = (id: string) => (isHomePage ? `#${id}` : `${homeUrl}#${id}`);
   @media (min-width: 640px) { html { scroll-padding-top: 112px; } }
   @media (min-width: 1070px) { html { scroll-padding-top: 150px; } }
   @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+
+  /* Przełącznik wyglądu: widoczna jest ikona aktualnego trybu (data-theme ustawia skrypt w BaseLayout) */
+  [data-theme-icon] { display: none; }
+  html:not([data-theme]) [data-theme-icon='auto'],
+  html[data-theme='auto'] [data-theme-icon='auto'],
+  html[data-theme='light'] [data-theme-icon='light'],
+  html[data-theme='dark'] [data-theme-icon='dark'] { display: block; }
+
+  /* Logo: ciemne w dzień, jasne w nocy */
+  .lb-logo-night { display: none; }
+  html.dark .lb-logo-day { display: none; }
+  html.dark .lb-logo-night { display: block; }
+
+  /* Przyciski Auto / Dzień / Noc w menu mobilnym */
+  .lb-theme-opt {
+    display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+    padding: 8px 4px; border-radius: 6px; font-size: 0.8rem; font-weight: 500; white-space: nowrap;
+    color: #fff; background: transparent; border: 1px solid rgba(255, 255, 255, 0.4); cursor: pointer;
+  }
+  .lb-theme-opt:hover { background: rgba(255, 255, 255, 0.15); }
+  html:not([data-theme]) .lb-theme-opt[data-theme-set='auto'],
+  html[data-theme='auto'] .lb-theme-opt[data-theme-set='auto'],
+  html[data-theme='light'] .lb-theme-opt[data-theme-set='light'],
+  html[data-theme='dark'] .lb-theme-opt[data-theme-set='dark'] {
+    background: #fff; color: #2F6940; border-color: #fff;
+  }
 </style>
 
 <div class="sticky top-0 z-[1000] w-full bg-white shadow-[0px_4px_8px_rgba(0,0,0,0.1)] overflow-visible">
   <div class="w-full h-auto flex justify-between items-center gap-0 px-2 py-1.5 sm:px-2.5 sm:py-2.5 text-base text-brand-black">
     <a href={homeUrl}>
-      <Picture alt="Logo Las Biala's" src={lasbialasLogo} width={97} height={82} formats={['avif', 'webp']} class="h-[52px] w-[62px] sm:h-[82px] sm:w-[97px] ml-2 sm:ml-5 mr-2 sm:mr-4 object-contain" />
+      <Picture alt="Logo Las Biala's" src={lasbialasLogo} width={97} height={82} formats={['avif', 'webp']} class="lb-logo-day h-[52px] w-[62px] sm:h-[82px] sm:w-[97px] ml-2 sm:ml-5 mr-2 sm:mr-4 object-contain" />
+      <!-- Jasne logo dla trybu Noc (ładuje się tylko wtedy, gdy jest widoczne) -->
+      <Picture alt="Logo Las Biala's" src={lasbialasLogoWhite} width={97} height={82} formats={['avif', 'webp']} loading="lazy" class="lb-logo-night h-[52px] w-[62px] sm:h-[82px] sm:w-[97px] ml-2 sm:ml-5 mr-2 sm:mr-4 object-contain" />
     </a>
     <div class="text-left flex-1 min-w-0 flex flex-col justify-center ml-3 sm:ml-4">
       {isHomePage
@@ -136,6 +182,21 @@ const anchorHref = (id: string) => (isHomePage ? `#${id}` : `${homeUrl}#${id}`);
           {lang !== 'en' && <a href={enUrl} class="px-2 py-1 lg:px-3 lg:py-2 text-xs lg:text-sm font-medium text-brand-black bg-white border border-gray-300 rounded hover:bg-gray-100 transition-all no-underline">EN</a>}
           {lang !== 'de' && <a href={deUrl} class="px-2 py-1 lg:px-3 lg:py-2 text-xs lg:text-sm font-medium text-brand-black bg-white border border-gray-300 rounded hover:bg-gray-100 transition-all no-underline">DE</a>}
         </div>
+
+        <!-- Przełącznik wyglądu: kliknięcie zmienia Auto → Dzień → Noc -->
+        <button
+          type="button"
+          data-theme-cycle
+          data-label={m.theme}
+          data-modes={JSON.stringify(m.themeModes)}
+          aria-label={`${m.theme}: ${m.themeModes.auto}`}
+          title={`${m.theme}: ${m.themeModes.auto}`}
+          class="inline-flex items-center justify-center p-2 rounded-full hover:bg-gray-100 transition-colors cursor-pointer border-0 bg-transparent text-[#555]"
+        >
+          {themeOrder.map((k) => (
+            <svg {...svgAttrs} width="22" height="22" data-theme-icon={k} class="w-[22px] h-[22px]" set:html={themeIcon[k]} />
+          ))}
+        </button>
 
         <div>
           <button
@@ -270,6 +331,20 @@ const anchorHref = (id: string) => (isHomePage ? `#${id}` : `${homeUrl}#${id}`);
       {lang !== 'de' && <a href={deUrl} class="px-3 py-2 text-sm font-medium text-[#2F6940] bg-white border border-white/30 rounded hover:bg-white/90 transition-all no-underline">DE</a>}
     </div>
   </div>
+
+  <!-- Wygląd strony: Auto / Dzień / Noc -->
+  <div class="mt-4 pt-4 border-t border-white/20">
+    <div class="text-xs uppercase tracking-wider text-white/60 mb-2 px-2" id="lbThemeLabel">{m.theme}</div>
+    <div class="grid grid-cols-3 gap-1.5 px-2" role="group" aria-labelledby="lbThemeLabel">
+      {themeOrder.map((k) => (
+        <button type="button" data-theme-set={k} aria-pressed="false" class="lb-theme-opt">
+          <svg {...svgAttrs} width="18" height="18" class="w-[18px] h-[18px] shrink-0" set:html={themeIcon[k]} />
+          {m.themeModes[k]}
+        </button>
+      ))}
+    </div>
+    <p class="text-xs text-white/70 mt-2 px-2">{m.themeModes.auto}: {m.themeAutoHint}</p>
+  </div>
 </div>
 
 <script is:inline defer>
@@ -308,6 +383,35 @@ const anchorHref = (id: string) => (isHomePage ? `#${id}` : `${homeUrl}#${id}`);
 
     window.toggleMenu = toggleMenu;
     window.closeMenu = closeMenu;
+
+    // Przełącznik wyglądu (Auto / Dzień / Noc). Logika zapisu i zmiany kolorów jest w BaseLayout (window.lbSetTheme).
+    function syncThemeControls() {
+      var cur = window.lbGetTheme ? window.lbGetTheme() : 'auto';
+      document.querySelectorAll('[data-theme-set]').forEach(function (b) {
+        b.setAttribute('aria-pressed', b.getAttribute('data-theme-set') === cur ? 'true' : 'false');
+      });
+      document.querySelectorAll('[data-theme-cycle]').forEach(function (b) {
+        var modes = {};
+        try { modes = JSON.parse(b.getAttribute('data-modes') || '{}'); } catch (e) {}
+        var text = b.getAttribute('data-label') + ': ' + (modes[cur] || cur);
+        b.setAttribute('aria-label', text);
+        b.setAttribute('title', text);
+      });
+    }
+    document.querySelectorAll('[data-theme-set]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        if (window.lbSetTheme) window.lbSetTheme(b.getAttribute('data-theme-set'));
+      });
+    });
+    document.querySelectorAll('[data-theme-cycle]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var order = ['auto', 'light', 'dark'];
+        var cur = window.lbGetTheme ? window.lbGetTheme() : 'auto';
+        if (window.lbSetTheme) window.lbSetTheme(order[(order.indexOf(cur) + 1) % order.length]);
+      });
+    });
+    document.addEventListener('lb-theme-change', syncThemeControls);
+    syncThemeControls();
 
     // Zamknij panel po kliknięciu linku do sekcji
     document.querySelectorAll('[data-menu-link]').forEach(function (link) {

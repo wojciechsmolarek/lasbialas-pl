@@ -2,6 +2,7 @@
 import { SEO } from 'astro-seo';
 import SchemaOrg from '../components/seo/SchemaOrg.astro';
 import '../styles/global.css';
+import '../styles/dark.css';
 import lasbialas8 from '../assets/foto/lasbialas8.webp';
 import { minStayRules, jacuzziNoticePeriods } from '../data/minStayRules';
 
@@ -64,6 +65,43 @@ const ogLocale = { pl: 'pl_PL', en: 'en_GB', de: 'de_DE' }[lang];
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+
+    <!-- Tryb dzień / noc. Uruchamia się przed narysowaniem strony, żeby nie było „mignięcia” białej strony.
+         lb_theme w localStorage: 'light' (Dzień), 'dark' (Noc) albo brak = 'auto' (jak w urządzeniu gościa).
+         Nocne kolory są w src/styles/dark.css, przełącznik w TopBar.astro. -->
+    <script is:inline>
+      (function () {
+        var root = document.documentElement;
+        var mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+        function read() {
+          var t = null;
+          try { t = localStorage.getItem('lb_theme'); } catch (e) {}
+          return t === 'light' || t === 'dark' ? t : 'auto';
+        }
+        function apply(t) {
+          var dark = t === 'dark' || (t === 'auto' && !!mq && mq.matches);
+          root.setAttribute('data-theme', t);
+          root.classList.toggle('dark', dark);
+        }
+        window.lbSetTheme = function (t) {
+          if (t !== 'light' && t !== 'dark') t = 'auto';
+          try {
+            if (t === 'auto') localStorage.removeItem('lb_theme');
+            else localStorage.setItem('lb_theme', t);
+          } catch (e) {}
+          apply(t);
+          document.dispatchEvent(new CustomEvent('lb-theme-change', { detail: t }));
+        };
+        window.lbGetTheme = read;
+        apply(read());
+        // W trybie Auto strona zmienia się razem z ustawieniem urządzenia (np. gdy telefon wieczorem przejdzie w tryb ciemny).
+        if (mq) {
+          var onChange = function () { if (read() === 'auto') apply('auto'); };
+          if (mq.addEventListener) mq.addEventListener('change', onChange);
+          else if (mq.addListener) mq.addListener(onChange);
+        }
+      })();
+    </script>
 
     <style is:inline>
       @font-face{font-display:optional;font-family:Montserrat;font-style:normal;font-weight:200;src:url(/fonts/Montserrat-Light-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}

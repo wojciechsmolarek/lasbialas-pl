@@ -31,8 +31,9 @@ const m = {
     guide: 'Przewodnik',
     guideHref: '/info/',
     theme: 'Wygląd strony',
-    themeModes: { auto: 'Auto', light: 'Dzień', dark: 'Noc' },
-    themeAutoHint: 'jak w urządzeniu',
+    themeModes: { light: 'Dzień', dark: 'Noc' },
+    themeSwitch: { light: 'Włącz tryb dzienny', dark: 'Włącz tryb nocny' },
+    themeHint: 'Domyślnie strona dopasowuje się do trybu urządzenia.',
     items: [
       { id: 'terminy', label: 'Wolne terminy' },
       { id: 'domki', label: 'Domki' },
@@ -54,8 +55,9 @@ const m = {
     guide: 'Guest guide',
     guideHref: '/info/en/',
     theme: 'Appearance',
-    themeModes: { auto: 'Auto', light: 'Day', dark: 'Night' },
-    themeAutoHint: 'as on your device',
+    themeModes: { light: 'Day', dark: 'Night' },
+    themeSwitch: { light: 'Switch to day mode', dark: 'Switch to night mode' },
+    themeHint: 'By default, the page follows your device setting.',
     items: [
       { id: 'terminy', label: 'Availability' },
       { id: 'domki', label: 'Cottages' },
@@ -77,8 +79,9 @@ const m = {
     guide: 'Gästeinfo',
     guideHref: '/info/de/',
     theme: 'Darstellung',
-    themeModes: { auto: 'Auto', light: 'Tag', dark: 'Nacht' },
-    themeAutoHint: 'wie auf dem Gerät',
+    themeModes: { light: 'Tag', dark: 'Nacht' },
+    themeSwitch: { light: 'Tagmodus einschalten', dark: 'Nachtmodus einschalten' },
+    themeHint: 'Standardmäßig passt sich die Seite an die Einstellung Ihres Geräts an.',
     items: [
       { id: 'terminy', label: 'Freie Termine' },
       { id: 'domki', label: 'Ferienhäuser' },
@@ -98,13 +101,12 @@ const icon = {
   mail: '<rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>',
   instagram: '<rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><path d="M17.5 6.5h.01"/>',
 };
-// Ikony trybu wyglądu: Auto (pół koła), Dzień (słońce), Noc (księżyc)
+// Ikony trybu wyglądu: Dzień (słońce), Noc (księżyc)
 const themeIcon = {
-  auto: '<circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/>',
   light: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>',
   dark: '<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>',
 };
-const themeOrder = ['auto', 'light', 'dark'] as const;
+const themeOrder = ['light', 'dark'] as const;
 
 const svgAttrs = { 'aria-hidden': 'true', viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', 'stroke-width': '1.75', 'stroke-linecap': 'round', 'stroke-linejoin': 'round' };
 
@@ -119,12 +121,10 @@ const anchorHref = (id: string) => (isHomePage ? `#${id}` : `${homeUrl}#${id}`);
   @media (min-width: 1070px) { html { scroll-padding-top: 150px; } }
   @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 
-  /* Przełącznik wyglądu: widoczna jest ikona aktualnego trybu (data-theme ustawia skrypt w BaseLayout) */
+  /* Przełącznik w nagłówku pokazuje tryb, na który się przełączy: w dzień księżyc, w nocy słońce */
   [data-theme-icon] { display: none; }
-  html:not([data-theme]) [data-theme-icon='auto'],
-  html[data-theme='auto'] [data-theme-icon='auto'],
-  html[data-theme='light'] [data-theme-icon='light'],
-  html[data-theme='dark'] [data-theme-icon='dark'] { display: block; }
+  html:not(.dark) [data-theme-icon='dark'],
+  html.dark [data-theme-icon='light'] { display: block; }
 
   /* Logo: ciemne w dzień, jasne w nocy */
   .lb-logo-night { display: none; }
@@ -138,10 +138,8 @@ const anchorHref = (id: string) => (isHomePage ? `#${id}` : `${homeUrl}#${id}`);
     color: #fff; background: transparent; border: 1px solid rgba(255, 255, 255, 0.4); cursor: pointer;
   }
   .lb-theme-opt:hover { background: rgba(255, 255, 255, 0.15); }
-  html:not([data-theme]) .lb-theme-opt[data-theme-set='auto'],
-  html[data-theme='auto'] .lb-theme-opt[data-theme-set='auto'],
-  html[data-theme='light'] .lb-theme-opt[data-theme-set='light'],
-  html[data-theme='dark'] .lb-theme-opt[data-theme-set='dark'] {
+  html:not(.dark) .lb-theme-opt[data-theme-set='light'],
+  html.dark .lb-theme-opt[data-theme-set='dark'] {
     background: #fff; color: #2F6940; border-color: #fff;
   }
 </style>
@@ -183,14 +181,13 @@ const anchorHref = (id: string) => (isHomePage ? `#${id}` : `${homeUrl}#${id}`);
           {lang !== 'de' && <a href={deUrl} class="px-2 py-1 lg:px-3 lg:py-2 text-xs lg:text-sm font-medium text-brand-black bg-white border border-gray-300 rounded hover:bg-gray-100 transition-all no-underline">DE</a>}
         </div>
 
-        <!-- Przełącznik wyglądu: kliknięcie zmienia Auto → Dzień → Noc -->
+        <!-- Przełącznik wyglądu: Dzień ↔ Noc -->
         <button
           type="button"
-          data-theme-cycle
-          data-label={m.theme}
-          data-modes={JSON.stringify(m.themeModes)}
-          aria-label={`${m.theme}: ${m.themeModes.auto}`}
-          title={`${m.theme}: ${m.themeModes.auto}`}
+          data-theme-toggle
+          data-labels={JSON.stringify(m.themeSwitch)}
+          aria-label={m.themeSwitch.dark}
+          title={m.themeSwitch.dark}
           class="inline-flex items-center justify-center p-2 rounded-full hover:bg-gray-100 transition-colors cursor-pointer border-0 bg-transparent text-[#555]"
         >
           {themeOrder.map((k) => (
@@ -335,7 +332,7 @@ const anchorHref = (id: string) => (isHomePage ? `#${id}` : `${homeUrl}#${id}`);
   <!-- Wygląd strony: Auto / Dzień / Noc -->
   <div class="mt-4 pt-4 border-t border-white/20">
     <div class="text-xs uppercase tracking-wider text-white/60 mb-2 px-2" id="lbThemeLabel">{m.theme}</div>
-    <div class="grid grid-cols-3 gap-1.5 px-2" role="group" aria-labelledby="lbThemeLabel">
+    <div class="grid grid-cols-2 gap-2 px-2" role="group" aria-labelledby="lbThemeLabel">
       {themeOrder.map((k) => (
         <button type="button" data-theme-set={k} aria-pressed="false" class="lb-theme-opt">
           <svg {...svgAttrs} width="18" height="18" class="w-[18px] h-[18px] shrink-0" set:html={themeIcon[k]} />
@@ -343,7 +340,7 @@ const anchorHref = (id: string) => (isHomePage ? `#${id}` : `${homeUrl}#${id}`);
         </button>
       ))}
     </div>
-    <p class="text-xs text-white/70 mt-2 px-2">{m.themeModes.auto}: {m.themeAutoHint}</p>
+    <p class="text-xs text-white/70 mt-2 px-2">{m.themeHint}</p>
   </div>
 </div>
 
@@ -384,16 +381,16 @@ const anchorHref = (id: string) => (isHomePage ? `#${id}` : `${homeUrl}#${id}`);
     window.toggleMenu = toggleMenu;
     window.closeMenu = closeMenu;
 
-    // Przełącznik wyglądu (Auto / Dzień / Noc). Logika zapisu i zmiany kolorów jest w BaseLayout (window.lbSetTheme).
+    // Przełącznik wyglądu (Dzień / Noc). Zapis wyboru i zmiana kolorów: window.lbSetTheme w BaseLayout.
     function syncThemeControls() {
-      var cur = window.lbGetTheme ? window.lbGetTheme() : 'auto';
+      var cur = window.lbGetTheme ? window.lbGetTheme() : 'light';
       document.querySelectorAll('[data-theme-set]').forEach(function (b) {
         b.setAttribute('aria-pressed', b.getAttribute('data-theme-set') === cur ? 'true' : 'false');
       });
-      document.querySelectorAll('[data-theme-cycle]').forEach(function (b) {
-        var modes = {};
-        try { modes = JSON.parse(b.getAttribute('data-modes') || '{}'); } catch (e) {}
-        var text = b.getAttribute('data-label') + ': ' + (modes[cur] || cur);
+      document.querySelectorAll('[data-theme-toggle]').forEach(function (b) {
+        var labels = {};
+        try { labels = JSON.parse(b.getAttribute('data-labels') || '{}'); } catch (e) {}
+        var text = labels[cur === 'dark' ? 'light' : 'dark'] || '';
         b.setAttribute('aria-label', text);
         b.setAttribute('title', text);
       });
@@ -403,11 +400,10 @@ const anchorHref = (id: string) => (isHomePage ? `#${id}` : `${homeUrl}#${id}`);
         if (window.lbSetTheme) window.lbSetTheme(b.getAttribute('data-theme-set'));
       });
     });
-    document.querySelectorAll('[data-theme-cycle]').forEach(function (b) {
+    document.querySelectorAll('[data-theme-toggle]').forEach(function (b) {
       b.addEventListener('click', function () {
-        var order = ['auto', 'light', 'dark'];
-        var cur = window.lbGetTheme ? window.lbGetTheme() : 'auto';
-        if (window.lbSetTheme) window.lbSetTheme(order[(order.indexOf(cur) + 1) % order.length]);
+        var cur = window.lbGetTheme ? window.lbGetTheme() : 'light';
+        if (window.lbSetTheme) window.lbSetTheme(cur === 'dark' ? 'light' : 'dark');
       });
     });
     document.addEventListener('lb-theme-change', syncThemeControls);

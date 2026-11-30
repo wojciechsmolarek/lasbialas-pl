@@ -67,38 +67,46 @@ const ogLocale = { pl: 'pl_PL', en: 'en_GB', de: 'de_DE' }[lang];
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
 
     <!-- Tryb dzień / noc. Uruchamia się przed narysowaniem strony, żeby nie było „mignięcia” białej strony.
-         lb_theme w localStorage: 'light' (Dzień), 'dark' (Noc) albo brak = 'auto' (jak w urządzeniu gościa).
-         Nocne kolory są w src/styles/dark.css, przełącznik w TopBar.astro. -->
+         Domyślnie strona ma taki tryb jak urządzenie gościa (jasny / ciemny).
+         Ręczny wybór (przełącznik w TopBar.astro) obowiązuje do najbliższej zmiany trybu w urządzeniu
+         (np. telefon wieczorem przechodzi na ciemny), a najdłużej 12 godzin. Potem strona znowu idzie za urządzeniem.
+         Nocne kolory są w src/styles/dark.css. -->
     <script is:inline>
       (function () {
+        var KEY = 'lb_theme';
+        var MAX_AGE = 12 * 60 * 60 * 1000;
         var root = document.documentElement;
         var mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
-        function read() {
-          var t = null;
-          try { t = localStorage.getItem('lb_theme'); } catch (e) {}
-          return t === 'light' || t === 'dark' ? t : 'auto';
+        function system() { return mq && mq.matches ? 'dark' : 'light'; }
+        // Ręczny wybór gościa albo null, gdy wygasł (zmiana w urządzeniu lub minęło 12 h)
+        function manual() {
+          var o = null;
+          try { o = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) {}
+          if (o && (o.t === 'light' || o.t === 'dark') && o.sys === system() && Date.now() - o.at < MAX_AGE) return o.t;
+          try { localStorage.removeItem(KEY); } catch (e) {}
+          return null;
         }
-        function apply(t) {
-          var dark = t === 'dark' || (t === 'auto' && !!mq && mq.matches);
+        function current() { return manual() || system(); }
+        function apply() {
+          var t = current();
           root.setAttribute('data-theme', t);
-          root.classList.toggle('dark', dark);
+          root.classList.toggle('dark', t === 'dark');
+          document.dispatchEvent(new CustomEvent('lb-theme-change', { detail: t }));
         }
         window.lbSetTheme = function (t) {
-          if (t !== 'light' && t !== 'dark') t = 'auto';
+          if (t !== 'light' && t !== 'dark') return;
           try {
-            if (t === 'auto') localStorage.removeItem('lb_theme');
-            else localStorage.setItem('lb_theme', t);
+            if (t === system()) localStorage.removeItem(KEY);
+            else localStorage.setItem(KEY, JSON.stringify({ t: t, sys: system(), at: Date.now() }));
           } catch (e) {}
-          apply(t);
-          document.dispatchEvent(new CustomEvent('lb-theme-change', { detail: t }));
+          apply();
         };
-        window.lbGetTheme = read;
-        apply(read());
-        // W trybie Auto strona zmienia się razem z ustawieniem urządzenia (np. gdy telefon wieczorem przejdzie w tryb ciemny).
+        window.lbGetTheme = current;
+        apply();
+        // Zmiana trybu w urządzeniu kasuje ręczny wybór i strona przełącza się razem z urządzeniem
         if (mq) {
-          var onChange = function () { if (read() === 'auto') apply('auto'); };
-          if (mq.addEventListener) mq.addEventListener('change', onChange);
-          else if (mq.addListener) mq.addListener(onChange);
+          if (mq.addEventListener) mq.addEventListener('change', apply);
+          else if (mq.addListener) mq.addListener(apply);
         }
       })();
     </script>

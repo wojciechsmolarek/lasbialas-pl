@@ -246,3 +246,12 @@ html.dark img[src*='aloha_logo'] {
   filter: brightness(0) invert(1);
   opacity: 0.92;
 }
+
+/* ---------- Formularz rezerwacji Bookero: zostaje jasny ---------- */
+/* Bez tego przeglądarka maluje pola formularza (liczba osób, liczba dób, uwagi) na ciemno,
+   a reszta okna Bookero jest biała. Tu przywracamy dzienny wygląd całego formularza. */
+html.dark #bookero,
+html.dark #bookero-plugin {
+  color-scheme: light;
+  color: #131212;
+}

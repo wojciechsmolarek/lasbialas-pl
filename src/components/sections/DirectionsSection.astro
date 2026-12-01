@@ -10,7 +10,7 @@ const t = {
   pl: {
     carTitle: 'Dojazd samochodem',
     carBtn: 'Wyznacz trasę',
-    carText: 'Link powyżej prowadzi w Google Maps do miejsca oddalonego o około 300 m od domków. Ten ostatni odcinek to droga leśna, a dalszy dojazd pokazuje <a href="https://lasbialas.pl/info/#/przed-przyjazdem/38" class="text-brand-green underline">mapka dojazdu na miejscu</a>. Współrzędne GPS domków: {gps}.',
+    carText: 'Link powyżej prowadzi w Google Maps do miejsca oddalonego o około 300 m od domków. Ten ostatni odcinek to droga leśna, a dalszy dojazd pokazuje <a href="https://lasbialas.pl/info/#/przed-przyjazdem/38" class="text-brand-green underline">mapka dojazdu na miejscu</a>.',
     trainTitle: 'Dojazd pociągiem',
     trainBtn: 'Stacja Miały na mapie',
     trainText: 'Po wcześniejszym uzgodnieniu zapewniamy bezpłatny transfer ze stacji kolejowej Miały, oddalonej o około 10 km, do domków Las Biala\'s oraz bezpłatny transfer powrotny w dniu wyjazdu. Szczegóły ustalamy indywidualnie przed przyjazdem.',
@@ -22,7 +22,7 @@ const t = {
   en: {
     carTitle: 'Arrival by car',
     carBtn: 'Plan route',
-    carText: 'The link above takes you in Google Maps to a point about 300 metres from the cottages. This last stretch is a forest road, and the rest of the way is shown on the <a href="https://lasbialas.pl/info/en/#/before-arrival/1038" class="text-brand-green underline">local access map</a>. GPS coordinates of the cottages: {gps}.',
+    carText: 'The link above takes you in Google Maps to a point about 300 metres from the cottages. This last stretch is a forest road, and the rest of the way is shown on the <a href="https://lasbialas.pl/info/en/#/before-arrival/1038" class="text-brand-green underline">local access map</a>.',
     trainTitle: 'Arrival by train',
     trainBtn: 'Miały station on the map',
     trainText: 'By prior arrangement, we provide a free transfer from Miały railway station, about 10 km away, to the Las Biala\'s cottages, as well as a free return transfer on the day of departure. Details are agreed individually before arrival.',
@@ -34,7 +34,7 @@ const t = {
   de: {
     carTitle: 'Anreise mit dem Auto',
     carBtn: 'Route planen',
-    carText: 'Der Link oben führt in Google Maps zu einem Punkt etwa 300 Meter von den Ferienhäusern entfernt. Dieses letzte Stück ist ein Waldweg, den weiteren Weg zeigt die <a href="https://lasbialas.pl/info/de/#/vor-der-anreise/721" class="text-brand-green underline">Anfahrtskarte vor Ort</a>. GPS-Koordinaten der Ferienhäuser: {gps}.',
+    carText: 'Der Link oben führt in Google Maps zu einem Punkt etwa 300 Meter von den Ferienhäusern entfernt. Dieses letzte Stück ist ein Waldweg, den weiteren Weg zeigt die <a href="https://lasbialas.pl/info/de/#/vor-der-anreise/721" class="text-brand-green underline">Anfahrtskarte vor Ort</a>.',
     trainTitle: 'Anreise mit dem Zug',
     trainBtn: 'Bahnhof Miały auf der Karte',
     trainText: 'Nach vorheriger Absprache bieten wir einen kostenlosen Transfer vom etwa 10 km entfernten Bahnhof Miały zu den Ferienhäusern Las Biala\'s sowie einen kostenlosen Rücktransfer am Abreisetag an. Die Einzelheiten werden vor der Anreise individuell vereinbart.',
@@ -56,8 +56,8 @@ const svgAttrs = { 'aria-hidden': 'true', viewBox: '0 0 24 24', width: '32', hei
 // Trasa z miejsca, które wpisze gość (lub z jego lokalizacji), do punktu 52.8269943,16.3038239.
 const carHref = 'https://www.google.com/maps/dir/?api=1&destination=52.8269943%2C16.3038239&travelmode=driving';
 // Pinezka dokładnie na budynku stacji kolejowej Miały (52.80928, 16.17567).
-// Współrzędne domków (zmiana tylko tutaj). W „Lokalizacji domków” są linkiem do pinezki w Google Maps,
-// w „Dojeździe samochodem” zwykłym tekstem, bo nawigacja ma prowadzić do punktu 300 m przed domkami (carHref).
+// Współrzędne domków (zmiana tylko tutaj), pokazywane w „Lokalizacji domków” jako link do pinezki w Google Maps.
+// W „Dojeździe samochodem” celowo ich nie ma: nawigacja ma prowadzić do punktu 300 m przed domkami (carHref).
 const gpsLat = '52.82635';
 const gpsLng = '16.30264';
 const gpsHref = `https://www.google.com/maps/search/?api=1&query=${gpsLat}%2C${gpsLng}`;
@@ -76,7 +76,7 @@ const trainHref = 'https://www.google.com/maps/search/?api=1&query=52.80928%2C16
       <svg {...svgAttrs} set:html={icon.car} />
       <span class="leading-none">{t.carBtn}</span>
     </a>
-    <p class="text-base leading-[1.6]" set:html={t.carText.replace('{gps}', `${gpsLat}, ${gpsLng}`)}></p>
+    <p class="text-base leading-[1.6]" set:html={t.carText}></p>
   </div>
 
   <br />

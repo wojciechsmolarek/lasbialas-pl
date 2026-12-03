@@ -528,6 +528,8 @@ const ogLocale = { pl: 'pl_PL', en: 'en_GB', de: 'de_DE' }[lang];
     )}
 
     <slot name="head" />
+    <!-- Yabrix: statystyki odwiedzin bez cookies (konto domki@lasbialas.pl). Instalacja bezpośrednia, bez GTM. -->
+    <script is:inline src="https://collect.yabrix.com/js/yabrix.min.js" data-yx="1f3667d27b92c8b9" defer></script>
   </head>
   <body class="font-sans font-light">
     <div id="bookero"></div>

@@ -1,0 +1,106 @@
+---
+// Przycisk „Wróć na górę” w prawym dolnym rogu, nad przyciskiem „Rezerwacja”.
+// Pojawia się po przewinięciu ok. dwóch ekranów, znika po powrocie na górę.
+// Leży pod menu mobilnym i pod oknem Bookero (niższy z-index), więc gdy są otwarte, nie przeszkadza.
+interface Props {
+  lang: 'pl' | 'en' | 'de';
+}
+
+const { lang } = Astro.props;
+const label = { pl: 'Wróć na górę', en: 'Back to top', de: 'Nach oben' }[lang];
+---
+
+<button type="button" id="lb-to-top" class="lb-to-top" aria-label={label} title={label}>
+  <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="m18 15-6-6-6 6" />
+  </svg>
+</button>
+
+<style is:global>
+  .lb-to-top {
+    position: fixed;
+    right: 16px;
+    bottom: 72px; /* nad przyciskiem „Rezerwacja” (56 px + odstępy) */
+    z-index: 9000;
+    width: 44px;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: #fff;
+    color: #272727;
+    border: 1px solid #ccc;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+    cursor: pointer;
+    opacity: 0;
+    visibility: hidden; /* ukryty przycisk nie łapie kliknięć ani klawisza Tab */
+    transform: translateY(8px);
+    transition: opacity 0.2s, transform 0.2s, visibility 0.2s, color 0.2s, border-color 0.2s;
+  }
+  .lb-to-top.is-visible {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+  }
+  .lb-to-top:hover {
+    color: #2f6940;
+    border-color: #2f6940;
+  }
+  .lb-to-top:focus-visible {
+    outline: 3px solid #2f6940;
+    outline-offset: 2px;
+  }
+  /* Telefon i tablet: nad zielonym paskiem „Rezerwacja” (60 px) */
+  @media (max-width: 960px) {
+    .lb-to-top {
+      right: 12px;
+      bottom: 72px;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .lb-to-top {
+      transition: none;
+    }
+  }
+  /* Tryb Noc */
+  html.dark .lb-to-top {
+    background: #1a1e1b;
+    color: #e8ebe8;
+    border-color: #343b35;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.6);
+  }
+  html.dark .lb-to-top:hover {
+    color: #7cc893;
+    border-color: #7cc893;
+  }
+  html.dark .lb-to-top:focus-visible {
+    outline-color: #7cc893;
+  }
+</style>
+
+<script is:inline>
+  (function () {
+    var btn = document.getElementById('lb-to-top');
+    if (!btn) return;
+    var ticking = false;
+    function update() {
+      ticking = false;
+      btn.classList.toggle('is-visible', window.scrollY > window.innerHeight * 2);
+    }
+    window.addEventListener('scroll', function () {
+      if (!ticking) { ticking = true; requestAnimationFrame(update); }
+    }, { passive: true });
+    window.addEventListener('resize', update, { passive: true });
+    update();
+    btn.addEventListener('click', function (e) {
+      // Płynność przewijania zależy od ustawień: przy wyłączonych animacjach w systemie skok jest natychmiastowy
+      window.scrollTo({ top: 0 });
+      // Przy obsłudze klawiaturą fokus wraca na początek strony (logo), żeby nie został na dole
+      if (e.detail === 0) {
+        var first = document.querySelector('a[href]');
+        if (first && first.focus) first.focus({ preventScroll: true });
+      }
+    });
+  })();
+</script>

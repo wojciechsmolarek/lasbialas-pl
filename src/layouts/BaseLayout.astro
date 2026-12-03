@@ -1,6 +1,7 @@
 ---
 import { SEO } from 'astro-seo';
 import SchemaOrg from '../components/seo/SchemaOrg.astro';
+import BackToTop from '../components/ui/BackToTop.astro';
 import '../styles/global.css';
 import '../styles/dark.css';
 import lasbialas8 from '../assets/foto/lasbialas8.webp';
@@ -580,5 +581,8 @@ const ogLocale = { pl: 'pl_PL', en: 'en_GB', de: 'de_DE' }[lang];
     </script>
 
     <slot />
+
+    <!-- Przycisk „Wróć na górę” (prawy dolny róg, nad „Rezerwacja”) -->
+    <BackToTop lang={lang} />
   </body>
 </html>

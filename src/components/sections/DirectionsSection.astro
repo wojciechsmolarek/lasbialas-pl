@@ -58,11 +58,12 @@ const carHref = 'https://www.google.com/maps/dir/?api=1&destination=52.8269943%2
 // Pinezka dokładnie na budynku stacji kolejowej Miały (52.80928, 16.17567).
 // Współrzędne domków (zmiana tylko tutaj), pokazywane w „Lokalizacji domków” jako link do pinezki w Google Maps.
 // W „Dojeździe samochodem” celowo ich nie ma: nawigacja ma prowadzić do punktu 300 m przed domkami (carHref).
-const gpsLat = '52.82635';
-const gpsLng = '16.30264';
+const gpsLat = '52.82624';
+const gpsLng = '16.30265';
 const gpsHref = `https://www.google.com/maps/search/?api=1&query=${gpsLat}%2C${gpsLng}`;
 const gpsTitle = { pl: 'Pokaż domki na mapie Google', en: 'Show the cottages on Google Maps', de: 'Ferienhäuser auf Google Maps anzeigen' }[lang];
-const gpsLink = `<a href="${gpsHref}" target="_blank" rel="nofollow noopener noreferrer" title="${gpsTitle}" class="text-brand-green underline">${gpsLat}, ${gpsLng}</a>`;
+const gpsHint = { pl: '(kliknij, aby sprawdzić lokalizację)', en: '(click to check the location)', de: '(klicken, um den Standort anzuzeigen)' }[lang];
+const gpsLink = `<a href="${gpsHref}" target="_blank" rel="nofollow noopener noreferrer" title="${gpsTitle}" class="text-brand-green underline">${gpsLat}, ${gpsLng}</a> ${gpsHint}`;
 const withGps = (text: string) => text.replace('{gps}', gpsLink);
 
 const trainHref = 'https://www.google.com/maps/search/?api=1&query=52.80928%2C16.17567';

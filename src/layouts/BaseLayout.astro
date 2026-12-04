@@ -356,20 +356,32 @@ const ogLocale = { pl: 'pl_PL', en: 'en_GB', de: 'de_DE' }[lang];
         function nightsEn(n) { return n === 1 ? 'night' : 'nights'; }
         function nightsDe(n) { return n === 1 ? 'Nacht' : 'Nächte'; }
         function nightsPlNom(n) { return n === 1 ? 'noc' : (n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14)) ? 'noce' : 'nocy'; }
+        // Zakres dat słownie, np. „23–27 grudnia”, „30 kwietnia – 3 maja” (od pierwszej nocy do dnia wyjazdu)
+        var MON = {
+          pl: ['stycznia','lutego','marca','kwietnia','maja','czerwca','lipca','sierpnia','września','października','listopada','grudnia'],
+          en: ['January','February','March','April','May','June','July','August','September','October','November','December'],
+          de: ['Januar','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember']
+        };
+        function range(from, to) {
+          var a = new Date(from), b = new Date(to), m = MON[lang] || MON.pl, same = a.getUTCMonth() === b.getUTCMonth();
+          var da = a.getUTCDate(), db = b.getUTCDate(), ma = m[a.getUTCMonth()], mb = m[b.getUTCMonth()];
+          if (lang === 'de') return same ? da + '.–' + db + '. ' + mb : da + '. ' + ma + ' – ' + db + '. ' + mb;
+          return same ? da + '–' + db + ' ' + mb : da + ' ' + ma + ' – ' + db + ' ' + mb;
+        }
         // allIn = cały pobyt mieści się w okresie pakietu; showTotal = suma tylko przy poprawnej długości pobytu
         function packageHtml(p, nightsIn, allIn, showTotal) {
-          var t = p.title[lang] || p.title.pl, price = zl(p.price), total = zl(nightsIn * p.price);
-          var a = dd(p.from), b = dd(p.to - DAY); // pierwsza i ostatnia noc pakietu
+          var t = p.title[lang] || p.title.pl, price = zl(p.price), total = zl(nightsIn * p.price), when = range(p.from, p.to);
+          var a = dd(p.from), b = dd(p.to - DAY); // pierwsza i ostatnia noc pakietu (wersja dla pobytu zahaczającego o pakiet)
           if (lang === 'en') {
-            if (!allIn) return PKG_ICON + '<strong>"' + t + '" offer:</strong> the nights from ' + a + ' to ' + b + ' cost ' + price + ' PLN each (cottage, 1–2 guests) and include the private jacuzzi, which is why the price is higher than usual. The other nights follow the standard price list.';
-            return PKG_ICON + '<strong>"' + t + '" offer: jacuzzi included.</strong> On these dates the price per night is ' + price + ' PLN (cottage, 1–2 guests) and includes the private jacuzzi for the whole stay, which is why it is higher than usual. There is no need to add the jacuzzi separately.' + (showTotal ? ' ' + nightsIn + ' ' + nightsEn(nightsIn) + ': ' + total + ' PLN.' : '');
+            if (!allIn) return PKG_ICON + '<strong>"' + t + '" offer:</strong> the nights from ' + a + ' to ' + b + ' cost ' + price + ' PLN each (cottage, 1–2 guests) and already include the private jacuzzi, which is why the price is higher than usual. The other nights follow the standard price list.';
+            return PKG_ICON + '<strong>"' + t + '" offer: jacuzzi included.</strong> For ' + when + ', the price per night (cottage, 1–2 guests) is ' + price + ' PLN and already includes the private jacuzzi, which is why it is higher than usual. If you select jacuzzi rental below, the price will not change.' + (showTotal ? ' ' + nightsIn + ' ' + nightsEn(nightsIn) + ': ' + total + ' PLN.' : '');
           }
           if (lang === 'de') {
-            if (!allIn) return PKG_ICON + '<strong>Angebot „' + t + '“:</strong> Die Nächte vom ' + a + '. bis ' + b + '. kosten je ' + price + ' PLN (Ferienhaus, 1–2 Pers.) inklusive privatem Whirlpool, daher ist der Preis höher als sonst. Für die übrigen Nächte gilt die reguläre Preisliste.';
-            return PKG_ICON + '<strong>Angebot „' + t + '“: Whirlpool inklusive.</strong> In diesem Zeitraum kostet die Nacht ' + price + ' PLN (Ferienhaus, 1–2 Pers.) inklusive privatem Whirlpool für den gesamten Aufenthalt, daher ist der Preis höher als sonst. Der Whirlpool muss nicht zusätzlich gebucht werden.' + (showTotal ? ' ' + nightsIn + ' ' + nightsDe(nightsIn) + ': ' + total + ' PLN.' : '');
+            if (!allIn) return PKG_ICON + '<strong>Angebot „' + t + '“:</strong> Die Nächte vom ' + a + '. bis ' + b + '. kosten je ' + price + ' PLN (Ferienhaus, 1–2 Pers.) und enthalten bereits den privaten Whirlpool, daher ist der Preis höher als sonst. Für die übrigen Nächte gilt die reguläre Preisliste.';
+            return PKG_ICON + '<strong>Angebot „' + t + '“: Whirlpool inklusive.</strong> Im Zeitraum ' + when + ' kostet die Nacht (Ferienhaus, 1–2 Pers.) ' + price + ' PLN und enthält bereits den privaten Whirlpool, daher ist der Preis höher als sonst. Wenn Sie unten die Whirlpool-Miete auswählen, ändert sich der Preis nicht.' + (showTotal ? ' ' + nightsIn + ' ' + nightsDe(nightsIn) + ': ' + total + ' PLN.' : '');
           }
-          if (!allIn) return PKG_ICON + '<strong>Oferta „' + t + '”:</strong> noce od ' + a + ' do ' + b + ' kosztują po ' + price + ' zł (domek, 1–2 os.) i obejmują prywatne jacuzzi, dlatego cena jest wyższa niż zwykle. Pozostałe noce według zwykłego cennika.';
-          return PKG_ICON + '<strong>Oferta „' + t + '”: jacuzzi w cenie.</strong> W tym terminie cena doby to ' + price + ' zł (domek, 1–2 os.) i obejmuje prywatne jacuzzi przez cały pobyt, dlatego jest wyższa niż zwykle. Jacuzzi nie trzeba dokupować.' + (showTotal ? ' ' + nightsIn + ' ' + nightsPlNom(nightsIn) + ': ' + total + ' zł.' : '');
+          if (!allIn) return PKG_ICON + '<strong>Oferta „' + t + '”:</strong> noce od ' + a + ' do ' + b + ' kosztują po ' + price + ' zł (domek, 1–2 os.) i obejmują już prywatne jacuzzi, dlatego cena jest wyższa niż zwykle. Pozostałe noce według zwykłego cennika.';
+          return PKG_ICON + '<strong>Oferta „' + t + '”: jacuzzi w cenie.</strong> W terminie ' + when + ' cena doby (domek, 1–2 os.) to ' + price + ' zł i obejmuje już prywatne jacuzzi, dlatego jest wyższa niż zwykle. Jeśli wybierzesz poniżej „Chcę wynająć jacuzzi”, cena się nie zmieni.' + (showTotal ? ' ' + nightsIn + ' ' + nightsPlNom(nightsIn) + ': ' + total + ' zł.' : '');
         }
 
         // Dopisek do pola „Uwagi”, zapisywany w rezerwacji, gdy jacuzzi jest rezerwowane warunkowo.

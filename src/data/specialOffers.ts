@@ -36,29 +36,29 @@ export type SpecialOffer = {
 // PRZYKŁADY – uzupełnij treść i ceny, a potem zmień active na true lub false aby wyłączyć
 export const specialOffers: SpecialOffer[] = [
   {
-    active: false,
-    showFrom: '2026-11-24',
-    showUntil: '2026-12-04',
-    arrival: '2026-12-04',
-    arrivalLatest: '2026-12-05',
-    departure: '2026-12-07',
-    price: 1740,
+    active: true,
+    showFrom: '2026-12-04',
+    showUntil: '2026-12-24',
+    arrival: '2026-12-23',
+    arrivalLatest: '2026-12-24',
+    departure: '2026-12-26',
+    price: 1790,
     priceNote: { pl: 'za cały pobyt (domek, 1–2 os.)', en: 'for the whole stay (cottage, 1–2 guests)', de: 'für den gesamten Aufenthalt (Ferienhaus, 1–2 Pers.)' },
-    title: { pl: 'Mikołajki w lesie', en: 'St Nicholas weekend in the forest', de: 'Nikolauswochenende im Wald' },
+    title: { pl: 'Święta w lesie', en: 'Christmas in the forest', de: 'Weihnachten im Wald' },
     description: {
-      pl: 'Trzy spokojne noce w domku z sauną i prywatnym jacuzzi, z dala od miejskiego hałasu.',
-      en: 'Three quiet nights in a cottage with a sauna and private jacuzzi, far from the city noise.',
-      de: 'Drei ruhige Nächte im Ferienhaus mit Sauna und privatem Whirlpool, fernab vom Stadtlärm.',
+      pl: 'Trzy spokojne świąteczne noce w domku z sauną i prywatnym jacuzzi, otoczonym lasami Puszczy Noteckiej.',
+      en: 'Three peaceful Christmas nights in a cottage with a sauna and private jacuzzi, surrounded by the Noteć Forest.',
+      de: 'Drei ruhige Weihnachtsnächte im Ferienhaus mit Sauna und privatem Whirlpool, umgeben von den Wäldern der Puszcza Notecka.',
     },
     included: {
-      pl: ['prywatne jacuzzi przez cały pobyt', 'sauna fińska z balią', 'późne wymeldowanie do 14:00'],
-      en: ['private jacuzzi for the whole stay', 'Finnish sauna with cold plunge tub', 'late check-out until 2 pm'],
-      de: ['privater Whirlpool für den gesamten Aufenthalt', 'finnische Sauna mit Kaltwasserbottich', 'später Check-out bis 14 Uhr'],
+      pl: ['prywatne jacuzzi przez cały pobyt', 'sauna fińska z balią', 'późne wymeldowanie do 18:00'],
+      en: ['private jacuzzi for the whole stay', 'Finnish sauna with cold plunge tub', 'late check-out until 6 pm'],
+      de: ['privater Whirlpool für den gesamten Aufenthalt', 'finnische Sauna mit Kaltwasserbottich', 'später Check-out bis 18 Uhr'],
     },
-    whatsapp: {
-      pl: 'Dzień dobry, interesuje mnie oferta „Mikołajki w lesie” (przyjazd 3 lub 4 grudnia).',
-      en: 'Hello, I am interested in the "St Nicholas weekend in the forest" offer (arrival 3 or 4 December).',
-      de: 'Guten Tag, ich interessiere mich für das Angebot „Nikolauswochenende im Wald“ (Anreise 3. oder 4. Dezember).',
+      whatsapp: {
+      pl: 'Dzień dobry, interesuje mnie oferta „Święta w lesie” (przyjazd 23 lub 24 grudnia).',
+      en: 'Hello, I am interested in the "Christmas in the forest" offer (arrival 23 or 24 December).',
+      de: 'Guten Tag, ich interessiere mich für das Angebot „Weihnachten im Wald“ (Anreise 23. oder 24. Dezember).',
     },
   },
   {

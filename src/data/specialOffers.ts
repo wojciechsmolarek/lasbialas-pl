@@ -39,7 +39,7 @@ export const specialOffers: SpecialOffer[] = [
     active: true,
     showFrom: '2026-12-04',
     showUntil: '2026-12-24',
-    arrival: '2026-12-21',
+    arrival: '2026-12-23',
     arrivalLatest: '2026-12-24',
     departure: '2026-12-26',
     price: 1860,

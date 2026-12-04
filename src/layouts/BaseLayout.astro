@@ -5,7 +5,7 @@ import BackToTop from '../components/ui/BackToTop.astro';
 import '../styles/global.css';
 import '../styles/dark.css';
 import lasbialas8 from '../assets/foto/lasbialas8.webp';
-import { minStayRules, jacuzziNoticePeriods } from '../data/minStayRules';
+import { minStayRules, jacuzziNoticePeriods, packageOffers } from '../data/minStayRules';
 
 interface Props {
   title: string;
@@ -175,7 +175,10 @@ const ogLocale = { pl: 'pl_PL', en: 'en_GB', de: 'de_DE' }[lang];
     <!-- Yabrix Analytics (Lazy Load to avoid forced reflow) -->
     <script is:inline>
       (function() {
+        var loaded = false;
         function loadYabrix() {
+          if (loaded) return; // tylko raz, niezależnie od tego, które zdarzenie zadziała pierwsze
+          loaded = true;
           var s = document.createElement('script');
           s.src = 'https://collect.yabrix.com/js/yabrix.min.js';
           s.setAttribute('data-yx', '1f3667d27b92c8b9');
@@ -309,14 +312,16 @@ const ogLocale = { pl: 'pl_PL', en: 'en_GB', de: 'de_DE' }[lang];
 
     <!-- Reguły formularza w wybranych terminach (src/data/minStayRules.ts):
          1) minimalny pobyt: komunikat pod kalendarzem i blokada przejścia dalej, gdy pobyt jest za krótki;
-         2) jacuzzi zimą: komunikat informacyjny pod polem jacuzzi (bez blokady). -->
-    <script is:inline define:vars={{ minStayRules, jacuzziNoticePeriods, lang }}>
+         2) jacuzzi zimą: komunikat informacyjny pod polem jacuzzi (bez blokady);
+         3) pakiety z jacuzzi w cenie: zielony komunikat pod kalendarzem (bez blokady). -->
+    <script is:inline define:vars={{ minStayRules, jacuzziNoticePeriods, packageOffers, lang }}>
       (function () {
         var DAY = 86400000;
         function toUTC(s) { var p = s.split('-'); return Date.UTC(+p[0], +p[1] - 1, +p[2]); }
         var rules = minStayRules.map(function (r) { return { from: toUTC(r.from), to: toUTC(r.to), min: r.minNights }; });
         var jacuzziPeriods = jacuzziNoticePeriods.map(function (r) { return { from: toUTC(r.from), to: toUTC(r.to) }; });
-        if (!rules.length && !jacuzziPeriods.length) return;
+        var packages = packageOffers.map(function (r) { return { from: toUTC(r.from), to: toUTC(r.to), price: r.pricePerNight, title: r.title }; });
+        if (!rules.length && !jacuzziPeriods.length && !packages.length) return;
 
         // Miesiące z nagłówka kalendarza Bookero (PL / EN / DE), po pierwszych 3 literach.
         var MONTHS = { sty:0, jan:0, lut:1, feb:1, mar:2, 'mär':2, kwi:3, apr:3, maj:4, may:4, mai:4, cze:5, jun:5,
@@ -342,6 +347,29 @@ const ogLocale = { pl: 'pl_PL', en: 'en_GB', de: 'de_DE' }[lang];
           if (lang === 'en') return INFO_ICON + '<strong>Good to know:</strong> if there is severe or prolonged frost during your stay, the jacuzzi may be temporarily unavailable. You can complete your booking as usual, and we will confirm jacuzzi availability before your arrival. Questions: phone ' + TEL + '+48 789 773 285</a>, WhatsApp ' + WA + '+48 660 194 187</a>.';
           if (lang === 'de') return INFO_ICON + '<strong>Gut zu wissen:</strong> Sollte während Ihres Aufenthalts starker oder anhaltender Frost herrschen, kann der Whirlpool vorübergehend nicht verfügbar sein. Sie können Ihre Buchung wie gewohnt abschließen, die Verfügbarkeit des Whirlpools bestätigen wir vor Ihrer Anreise. Fragen: Tel. ' + TEL + '+48 789 773 285</a>, WhatsApp ' + WA + '+48 660 194 187</a>.';
           return INFO_ICON + '<strong>Dobrze wiedzieć:</strong> jeśli w terminie Twojego pobytu wystąpią silne lub długotrwałe mrozy, jacuzzi może być czasowo niedostępne. Rezerwację możesz złożyć normalnie, a dostępność jacuzzi potwierdzimy przed Twoim przyjazdem. Pytania: tel. ' + TEL + '789 773 285</a>, WhatsApp ' + WA + '660 194 187</a>.';
+        }
+
+        // Pakiet z jacuzzi w cenie: zielona, pozytywna informacja pod kalendarzem.
+        var PKG_STYLE = 'margin:12px 0;padding:10px 14px;border-left:4px solid #2F6940;background:#E8F2EA;color:#272727;font-size:14px;line-height:1.5;border-radius:5px;';
+        var PKG_ICON = '<span aria-hidden="true" style="display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;margin-right:6px;border-radius:50%;background:#2F6940;color:#fff;font-size:12px;font-weight:700;vertical-align:-3px;">✓</span>';
+        function zl(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ' '); }
+        function nightsEn(n) { return n === 1 ? 'night' : 'nights'; }
+        function nightsDe(n) { return n === 1 ? 'Nacht' : 'Nächte'; }
+        function nightsPlNom(n) { return n === 1 ? 'noc' : (n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14)) ? 'noce' : 'nocy'; }
+        // allIn = cały pobyt mieści się w okresie pakietu; showTotal = suma tylko przy poprawnej długości pobytu
+        function packageHtml(p, nightsIn, allIn, showTotal) {
+          var t = p.title[lang] || p.title.pl, price = zl(p.price), total = zl(nightsIn * p.price);
+          var a = dd(p.from), b = dd(p.to - DAY); // pierwsza i ostatnia noc pakietu
+          if (lang === 'en') {
+            if (!allIn) return PKG_ICON + '<strong>"' + t + '" offer:</strong> the nights from ' + a + ' to ' + b + ' cost ' + price + ' PLN each (cottage, 1–2 guests) and include the private jacuzzi, which is why the price is higher than usual. The other nights follow the standard price list.';
+            return PKG_ICON + '<strong>"' + t + '" offer: jacuzzi included.</strong> On these dates the price per night is ' + price + ' PLN (cottage, 1–2 guests) and includes the private jacuzzi for the whole stay, which is why it is higher than usual. There is no need to add the jacuzzi separately.' + (showTotal ? ' ' + nightsIn + ' ' + nightsEn(nightsIn) + ': ' + total + ' PLN.' : '');
+          }
+          if (lang === 'de') {
+            if (!allIn) return PKG_ICON + '<strong>Angebot „' + t + '“:</strong> Die Nächte vom ' + a + '. bis ' + b + '. kosten je ' + price + ' PLN (Ferienhaus, 1–2 Pers.) inklusive privatem Whirlpool, daher ist der Preis höher als sonst. Für die übrigen Nächte gilt die reguläre Preisliste.';
+            return PKG_ICON + '<strong>Angebot „' + t + '“: Whirlpool inklusive.</strong> In diesem Zeitraum kostet die Nacht ' + price + ' PLN (Ferienhaus, 1–2 Pers.) inklusive privatem Whirlpool für den gesamten Aufenthalt, daher ist der Preis höher als sonst. Der Whirlpool muss nicht zusätzlich gebucht werden.' + (showTotal ? ' ' + nightsIn + ' ' + nightsDe(nightsIn) + ': ' + total + ' PLN.' : '');
+          }
+          if (!allIn) return PKG_ICON + '<strong>Oferta „' + t + '”:</strong> noce od ' + a + ' do ' + b + ' kosztują po ' + price + ' zł (domek, 1–2 os.) i obejmują prywatne jacuzzi, dlatego cena jest wyższa niż zwykle. Pozostałe noce według zwykłego cennika.';
+          return PKG_ICON + '<strong>Oferta „' + t + '”: jacuzzi w cenie.</strong> W tym terminie cena doby to ' + price + ' zł (domek, 1–2 os.) i obejmuje prywatne jacuzzi przez cały pobyt, dlatego jest wyższa niż zwykle. Jacuzzi nie trzeba dokupować.' + (showTotal ? ' ' + nightsIn + ' ' + nightsPlNom(nightsIn) + ': ' + total + ' zł.' : '');
         }
 
         // Dopisek do pola „Uwagi”, zapisywany w rezerwacji, gdy jacuzzi jest rezerwowane warunkowo.
@@ -408,7 +436,7 @@ const ogLocale = { pl: 'pl_PL', en: 'en_GB', de: 'de_DE' }[lang];
             box = document.createElement('div');
             box.id = id;
             box.setAttribute('role', id === 'lb-minstay-msg' ? 'alert' : 'status');
-            box.style.cssText = id === 'lb-jacuzzi-msg' ? INFO_STYLE : BOX_STYLE;
+            box.style.cssText = id === 'lb-jacuzzi-msg' ? INFO_STYLE : id === 'lb-package-msg' ? PKG_STYLE : BOX_STYLE;
           }
           if (isHtml) { if (box.innerHTML !== html) box.innerHTML = html; } else if (box.textContent !== html) { box.textContent = html; }
           if (box.previousElementSibling !== anchor) anchor.insertAdjacentElement('afterend', box);
@@ -429,6 +457,20 @@ const ogLocale = { pl: 'pl_PL', en: 'en_GB', de: 'de_DE' }[lang];
           place('lb-minstay-msg',
             document.querySelector('#bookero-plugin .calendar-wrapper') || document.querySelector('#bookero-plugin .submit-section'),
             violated ? minStayText(violated) : '', false);
+
+          // 3) pakiet z jacuzzi w cenie (pod komunikatem o minimum, jeśli jest)
+          var pkg = null, nightsIn = 0;
+          if (dep !== null) {
+            for (var k = 0; k < packages.length && !pkg; k++) {
+              if (overlaps(dep, packages[k])) {
+                pkg = packages[k];
+                nightsIn = Math.round((Math.min(dep, pkg.to) - Math.max(arrival, pkg.from)) / DAY);
+              }
+            }
+          }
+          place('lb-package-msg',
+            document.getElementById('lb-minstay-msg') || document.querySelector('#bookero-plugin .calendar-wrapper') || document.querySelector('#bookero-plugin .submit-section'),
+            pkg ? packageHtml(pkg, nightsIn, nightsIn === nights, !violated) : '', true);
 
           // 2) jacuzzi zimą
           var field = jacuzziField();
@@ -459,7 +501,7 @@ const ogLocale = { pl: 'pl_PL', en: 'en_GB', de: 'de_DE' }[lang];
         new MutationObserver(function (list) {
           for (var i = 0; i < list.length; i++) {
             var t = list[i].target;
-            if (t.closest && (t.closest('#lb-minstay-msg') || t.closest('#lb-jacuzzi-msg'))) continue;
+            if (t.closest && (t.closest('#lb-minstay-msg') || t.closest('#lb-jacuzzi-msg') || t.closest('#lb-package-msg'))) continue;
             if (t.closest && t.closest('#bookero-plugin')) { schedule(); return; }
             // Formularz Bookero dodany do strony w całości (np. przy pierwszym otwarciu)
             if (list[i].type === 'childList' && t.querySelector && t.querySelector('#bookero-plugin')) { schedule(); return; }
@@ -532,8 +574,6 @@ const ogLocale = { pl: 'pl_PL', en: 'en_GB', de: 'de_DE' }[lang];
     )}
 
     <slot name="head" />
-    <!-- Yabrix: statystyki odwiedzin bez cookies (konto domki@lasbialas.pl). Instalacja bezpośrednia, bez GTM. -->
-    <script is:inline src="https://collect.yabrix.com/js/yabrix.min.js" data-yx="1f3667d27b92c8b9" defer></script>
   </head>
   <body class="font-sans font-light">
     <div id="bookero"></div>

@@ -371,16 +371,15 @@ const ogLocale = { pl: 'pl_PL', en: 'en_GB', de: 'de_DE' }[lang];
         // allIn = cały pobyt mieści się w okresie pakietu; showTotal = suma tylko przy poprawnej długości pobytu
         function packageHtml(p, nightsIn, allIn, showTotal) {
           var t = p.title[lang] || p.title.pl, price = zl(p.price), total = zl(nightsIn * p.price), when = range(p.from, p.to);
-          var a = dd(p.from), b = dd(p.to - DAY); // pierwsza i ostatnia noc pakietu (wersja dla pobytu zahaczającego o pakiet)
           if (lang === 'en') {
-            if (!allIn) return PKG_ICON + '<strong>"' + t + '" offer:</strong> the nights from ' + a + ' to ' + b + ' cost ' + price + ' PLN each (cottage, 1–2 guests) and already include the private jacuzzi, which is why the price is higher than usual. The other nights follow the standard price list.';
+            if (!allIn) return PKG_ICON + 'A special offer applies to the selected dates and includes the use of the private jacuzzi. If you select jacuzzi rental below, the price will not change.';
             return PKG_ICON + '<strong>"' + t + '" offer: jacuzzi included.</strong> For ' + when + ', the price per night (cottage, 1–2 guests) is ' + price + ' PLN and already includes the private jacuzzi, which is why it is higher than usual. If you select jacuzzi rental below, the price will not change.' + (showTotal ? ' ' + nightsIn + ' ' + nightsEn(nightsIn) + ': ' + total + ' PLN.' : '');
           }
           if (lang === 'de') {
-            if (!allIn) return PKG_ICON + '<strong>Angebot „' + t + '“:</strong> Die Nächte vom ' + a + '. bis ' + b + '. kosten je ' + price + ' PLN (Ferienhaus, 1–2 Pers.) und enthalten bereits den privaten Whirlpool, daher ist der Preis höher als sonst. Für die übrigen Nächte gilt die reguläre Preisliste.';
+            if (!allIn) return PKG_ICON + 'Für den gewählten Zeitraum gilt ein Sonderangebot, das die Nutzung des privaten Whirlpools umfasst. Wenn Sie unten die Whirlpool-Miete auswählen, ändert sich der Preis nicht.';
             return PKG_ICON + '<strong>Angebot „' + t + '“: Whirlpool inklusive.</strong> Im Zeitraum ' + when + ' kostet die Nacht (Ferienhaus, 1–2 Pers.) ' + price + ' PLN und enthält bereits den privaten Whirlpool, daher ist der Preis höher als sonst. Wenn Sie unten die Whirlpool-Miete auswählen, ändert sich der Preis nicht.' + (showTotal ? ' ' + nightsIn + ' ' + nightsDe(nightsIn) + ': ' + total + ' PLN.' : '');
           }
-          if (!allIn) return PKG_ICON + '<strong>Oferta „' + t + '”:</strong> noce od ' + a + ' do ' + b + ' kosztują po ' + price + ' zł (domek, 1–2 os.) i obejmują już prywatne jacuzzi, dlatego cena jest wyższa niż zwykle. Pozostałe noce według zwykłego cennika.';
+          if (!allIn) return PKG_ICON + 'W wybranym okresie obowiązuje oferta specjalna, która obejmuje korzystanie z prywatnego jacuzzi. Jeśli wybierzesz poniżej „Chcę wynająć jacuzzi”, cena nie ulegnie zmianie.';
           return PKG_ICON + '<strong>Oferta „' + t + '”: jacuzzi w cenie.</strong> W terminie ' + when + ' cena doby (domek, 1–2 os.) to ' + price + ' zł i obejmuje już prywatne jacuzzi, dlatego jest wyższa niż zwykle. Jeśli wybierzesz poniżej „Chcę wynająć jacuzzi”, cena się nie zmieni.' + (showTotal ? ' ' + nightsIn + ' ' + nightsPlNom(nightsIn) + ': ' + total + ' zł.' : '');
         }
 

@@ -121,8 +121,12 @@ const ogLocale = { pl: 'pl_PL', en: 'en_GB', de: 'de_DE' }[lang];
       @font-face{font-display:optional;font-family:Montserrat;font-style:normal;font-weight:600;src:url(/fonts/Montserrat-SemiBold-latin-ext.woff2) format('woff2');unicode-range:U+0100-024F,U+0259,U+1E00-1EFF}
     </style>
 
-    <!-- Preload critical font (Light-Latin only, needed for font-display: optional) -->
+    <!-- Preload krytycznych fontów (font-display: optional = font musi zdążyć przy pierwszym rysowaniu).
+         Light-latin: podstawowe litery. Light-latin-ext: polskie znaki (ą, ę, ł, ś, ż…), widoczne od razu
+         w nagłówku we wszystkich językach („Biała, Puszcza Notecka”). Bez preloadu przeglądarka odkrywa go
+         dopiero po przetworzeniu CSS, za późno, i polskie litery mogą się wyświetlić innym fontem. -->
     <link rel="preload" href="/fonts/Montserrat-Light-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/Montserrat-Light-latin-ext.woff2" as="font" type="font/woff2" crossorigin />
 
     <!-- DNS prefetch for external domains (lazy-loaded, not critical) -->
     <link rel="dns-prefetch" href="https://cdn.bookero.pl" />

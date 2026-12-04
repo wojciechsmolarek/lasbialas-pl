@@ -12,7 +12,7 @@
 // = noce 29.12–2.01 (wyjazd 3.01); pobyt obejmujący którąkolwiek z nich musi mieć min. 4 doby.
 export const minStayRules: { from: string; to: string; minNights: number }[] = [
   { from: '2026-12-03', to: '2026-12-07', minNights: 3 }, // Mikołajki
-  { from: '2026-12-23', to: '2027-01-27', minNights: 3 }, // Święta
+  { from: '2026-12-23', to: '2026-12-27', minNights: 3 }, // Święta
   { from: '2027-01-03', to: '2027-01-10', minNights: 4 }, // 3 Króli
 
 ];

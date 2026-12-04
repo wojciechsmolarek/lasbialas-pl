@@ -320,7 +320,7 @@ const ogLocale = { pl: 'pl_PL', en: 'en_GB', de: 'de_DE' }[lang];
         function toUTC(s) { var p = s.split('-'); return Date.UTC(+p[0], +p[1] - 1, +p[2]); }
         var rules = minStayRules.map(function (r) { return { from: toUTC(r.from), to: toUTC(r.to), min: r.minNights }; });
         var jacuzziPeriods = jacuzziNoticePeriods.map(function (r) { return { from: toUTC(r.from), to: toUTC(r.to) }; });
-        var packages = packageOffers.map(function (r) { return { from: toUTC(r.from), to: toUTC(r.to), price: r.pricePerNight, title: r.title }; });
+        var packages = packageOffers.map(function (r) { return { from: toUTC(r.from), to: toUTC(r.to) }; });
         if (!rules.length && !jacuzziPeriods.length && !packages.length) return;
 
         // Miesiące z nagłówka kalendarza Bookero (PL / EN / DE), po pierwszych 3 literach.
@@ -352,36 +352,13 @@ const ogLocale = { pl: 'pl_PL', en: 'en_GB', de: 'de_DE' }[lang];
         // Pakiet z jacuzzi w cenie: zielona, pozytywna informacja pod kalendarzem.
         var PKG_STYLE = 'margin:12px 0;padding:10px 14px;border-left:4px solid #2F6940;background:#E8F2EA;color:#272727;font-size:14px;line-height:1.5;border-radius:5px;';
         var PKG_ICON = '<span aria-hidden="true" style="display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;margin-right:6px;border-radius:50%;background:#2F6940;color:#fff;font-size:12px;font-weight:700;vertical-align:-3px;">✓</span>';
-        function zl(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ' '); }
-        function nightsEn(n) { return n === 1 ? 'night' : 'nights'; }
-        function nightsDe(n) { return n === 1 ? 'Nacht' : 'Nächte'; }
-        function nightsPlNom(n) { return n === 1 ? 'noc' : (n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14)) ? 'noce' : 'nocy'; }
-        // Zakres dat słownie, np. „23–27 grudnia”, „30 kwietnia – 3 maja” (od pierwszej nocy do dnia wyjazdu)
-        var MON = {
-          pl: ['stycznia','lutego','marca','kwietnia','maja','czerwca','lipca','sierpnia','września','października','listopada','grudnia'],
-          en: ['January','February','March','April','May','June','July','August','September','October','November','December'],
-          de: ['Januar','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember']
+        // Komunikat uniwersalny: bez nazwy oferty, dat i ceny (cenę liczy Bookero)
+        var PKG_TEXT = {
+          pl: 'W wybranym okresie obowiązuje oferta specjalna, która obejmuje korzystanie z prywatnego jacuzzi. Jeśli wybierzesz poniżej „Chcę wynająć jacuzzi”, cena nie ulegnie zmianie.',
+          en: 'A special offer applies to the selected dates and includes the use of the private jacuzzi. If you select jacuzzi rental below, the price will not change.',
+          de: 'Für den gewählten Zeitraum gilt ein Sonderangebot, das die Nutzung des privaten Whirlpools umfasst. Wenn Sie unten die Whirlpool-Miete auswählen, ändert sich der Preis nicht.'
         };
-        function range(from, to) {
-          var a = new Date(from), b = new Date(to), m = MON[lang] || MON.pl, same = a.getUTCMonth() === b.getUTCMonth();
-          var da = a.getUTCDate(), db = b.getUTCDate(), ma = m[a.getUTCMonth()], mb = m[b.getUTCMonth()];
-          if (lang === 'de') return same ? da + '.–' + db + '. ' + mb : da + '. ' + ma + ' – ' + db + '. ' + mb;
-          return same ? da + '–' + db + ' ' + mb : da + ' ' + ma + ' – ' + db + ' ' + mb;
-        }
-        // allIn = cały pobyt mieści się w okresie pakietu; showTotal = suma tylko przy poprawnej długości pobytu
-        function packageHtml(p, nightsIn, allIn, showTotal) {
-          var t = p.title[lang] || p.title.pl, price = zl(p.price), total = zl(nightsIn * p.price), when = range(p.from, p.to);
-          if (lang === 'en') {
-            if (!allIn) return PKG_ICON + 'A special offer applies to the selected dates and includes the use of the private jacuzzi. If you select jacuzzi rental below, the price will not change.';
-            return PKG_ICON + '<strong>"' + t + '" offer: jacuzzi included.</strong> For ' + when + ', the price per night (cottage, 1–2 guests) is ' + price + ' PLN and already includes the private jacuzzi, which is why it is higher than usual. If you select jacuzzi rental below, the price will not change.' + (showTotal ? ' ' + nightsIn + ' ' + nightsEn(nightsIn) + ': ' + total + ' PLN.' : '');
-          }
-          if (lang === 'de') {
-            if (!allIn) return PKG_ICON + 'Für den gewählten Zeitraum gilt ein Sonderangebot, das die Nutzung des privaten Whirlpools umfasst. Wenn Sie unten die Whirlpool-Miete auswählen, ändert sich der Preis nicht.';
-            return PKG_ICON + '<strong>Angebot „' + t + '“: Whirlpool inklusive.</strong> Im Zeitraum ' + when + ' kostet die Nacht (Ferienhaus, 1–2 Pers.) ' + price + ' PLN und enthält bereits den privaten Whirlpool, daher ist der Preis höher als sonst. Wenn Sie unten die Whirlpool-Miete auswählen, ändert sich der Preis nicht.' + (showTotal ? ' ' + nightsIn + ' ' + nightsDe(nightsIn) + ': ' + total + ' PLN.' : '');
-          }
-          if (!allIn) return PKG_ICON + 'W wybranym okresie obowiązuje oferta specjalna, która obejmuje korzystanie z prywatnego jacuzzi. Jeśli wybierzesz poniżej „Chcę wynająć jacuzzi”, cena nie ulegnie zmianie.';
-          return PKG_ICON + '<strong>Oferta „' + t + '”: jacuzzi w cenie.</strong> W terminie ' + when + ' cena doby (domek, 1–2 os.) to ' + price + ' zł i obejmuje już prywatne jacuzzi, dlatego jest wyższa niż zwykle. Jeśli wybierzesz poniżej „Chcę wynająć jacuzzi”, cena się nie zmieni.' + (showTotal ? ' ' + nightsIn + ' ' + nightsPlNom(nightsIn) + ': ' + total + ' zł.' : '');
-        }
+        function packageHtml() { return PKG_ICON + (PKG_TEXT[lang] || PKG_TEXT.pl); }
 
         // Dopisek do pola „Uwagi”, zapisywany w rezerwacji, gdy jacuzzi jest rezerwowane warunkowo.
         var NOTE = {
@@ -470,18 +447,10 @@ const ogLocale = { pl: 'pl_PL', en: 'en_GB', de: 'de_DE' }[lang];
             violated ? minStayText(violated) : '', false);
 
           // 3) pakiet z jacuzzi w cenie (pod komunikatem o minimum, jeśli jest)
-          var pkg = null, nightsIn = 0;
-          if (dep !== null) {
-            for (var k = 0; k < packages.length && !pkg; k++) {
-              if (overlaps(dep, packages[k])) {
-                pkg = packages[k];
-                nightsIn = Math.round((Math.min(dep, pkg.to) - Math.max(arrival, pkg.from)) / DAY);
-              }
-            }
-          }
+          var pkg = dep !== null && packages.some(function (p) { return overlaps(dep, p); });
           place('lb-package-msg',
             document.getElementById('lb-minstay-msg') || document.querySelector('#bookero-plugin .calendar-wrapper') || document.querySelector('#bookero-plugin .submit-section'),
-            pkg ? packageHtml(pkg, nightsIn, nightsIn === nights, !violated) : '', true);
+            pkg ? packageHtml() : '', true);
 
           // 2) jacuzzi zimą
           var field = jacuzziField();

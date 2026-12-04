@@ -25,14 +25,10 @@ export const jacuzziNoticePeriods: { from: string; to: string }[] = [
 ];
 
 // 3) PAKIETY Z JACUZZI W CENIE – zielony komunikat pod kalendarzem (nie blokuje rezerwacji)
-// Gdy pobyt obejmuje taki okres, gość widzi, że cena doby jest wyższa, bo zawiera jacuzzi.
-// Samą cenę ustawiasz w panelu Bookero, tutaj tylko tekst: pricePerNight musi się zgadzać z Bookero.
-// Jeśli cały pobyt mieści się w okresie, komunikat podaje też sumę (np. „3 noce: 1 860 zł”).
-export const packageOffers: { from: string; to: string; pricePerNight: number; title: { pl: string; en: string; de: string } }[] = [
-  {
-    from: '2026-12-23',
-    to: '2026-12-27', // noce 23–26.12, czyli pobyty 23–26 i 24–27
-    pricePerNight: 620,
-    title: { pl: 'Święta w lesie', en: 'Christmas in the forest', de: 'Weihnachten im Wald' },
-  },
+// Gdy wybrany pobyt obejmuje choć jedną noc z takiego okresu, gość widzi komunikat:
+// „W wybranym okresie obowiązuje oferta specjalna, która obejmuje korzystanie z prywatnego jacuzzi…”
+// Cenę ustawiasz tylko w panelu Bookero, tutaj wpisujesz same daty.
+// to = dzień wyjazdu (ostatnia noc to dzień wcześniej).
+export const packageOffers: { from: string; to: string }[] = [
+  { from: '2026-12-23', to: '2026-12-27' }, // Święta w lesie
 ];

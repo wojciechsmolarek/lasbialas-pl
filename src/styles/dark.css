@@ -108,7 +108,8 @@ html.dark .bg-brand-green.text-white {
 }
 
 /* Pomarańcz (etykieta oferty, przycisk Cennik) */
-html.dark .text-\[\#B5550E\] {
+html.dark .text-\[\#B5550E\],
+html.dark .text-\[\#A34C0C\] {
   color: #f0a066;
 }
 html.dark .hover\:text-white:hover {

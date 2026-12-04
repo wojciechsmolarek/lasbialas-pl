@@ -33,8 +33,8 @@ function reviewsWord(n: number) {
   </span>
   {ratings.map((r) => (
     <span class="whitespace-nowrap">
-      <b>{fmt(r.score)}</b>{r.max === 10 && <span class="text-[#777] text-[0.8em]">/10</span>} {r.name}
-      <span class="text-[#777] text-[0.85em]">({r.count}<span class="sr-only"> {reviewsWord(r.count)}</span>)</span>
+      <b>{fmt(r.score)}</b>{r.max === 10 && <span class="text-[#666] text-[0.8em]">/10</span>} {r.name}
+      <span class="text-[#666] text-[0.85em]">({r.count}<span class="sr-only"> {reviewsWord(r.count)}</span>)</span>
     </span>
   ))}
 </div>

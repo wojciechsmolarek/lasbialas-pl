@@ -42,7 +42,7 @@ export const specialOffers: SpecialOffer[] = [
     arrival: '2026-12-23',
     arrivalLatest: '2026-12-24',
     departure: '2026-12-26',
-    price: 1790,
+    price: 1785,
     priceNote: { pl: 'za cały pobyt (domek, 1–2 os.)', en: 'for the whole stay (cottage, 1–2 guests)', de: 'für den gesamten Aufenthalt (Ferienhaus, 1–2 Pers.)' },
     title: { pl: 'Święta w lesie', en: 'Christmas in the forest', de: 'Weihnachten im Wald' },
     description: {

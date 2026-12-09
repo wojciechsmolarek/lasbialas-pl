@@ -13,9 +13,9 @@ export const updated = '2026-11-22';
 export const minNights = 2;
 
 export const d1: string[][] = [
-  ['2026-12-11', '2026-12-21'],
+  ['2026-12-17', '2026-12-21'],
 ];
 
 export const d2: string[][] = [
-  ['2026-12-11', '2026-12-27'],
+  ['2026-12-17', '2026-12-27'],
 ];

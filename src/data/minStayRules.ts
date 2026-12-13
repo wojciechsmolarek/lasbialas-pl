@@ -13,7 +13,8 @@
 export const minStayRules: { from: string; to: string; minNights: number }[] = [
   { from: '2026-12-03', to: '2026-12-07', minNights: 3 }, // Mikołajki
   { from: '2026-12-23', to: '2026-12-27', minNights: 3 }, // Święta
-  { from: '2027-01-03', to: '2027-01-10', minNights: 4 }, // 3 Króli
+  { from: '2027-01-03', to: '2027-01-10', minNights: 3 }, // 3 Króli
+  { from: '2027-03-26', to: '2027-03-29', minNights: 3 }, // 3 Króli
 ];
 
 // 2) JACUZZI ZIMĄ – komunikat informacyjny (nie blokuje rezerwacji)
@@ -21,7 +22,7 @@ export const minStayRules: { from: string; to: string; minNights: number }[] = [
 // pod polem pojawia się informacja o możliwej niedostępności przy silnych mrozach.
 export const jacuzziNoticePeriods: { from: string; to: string }[] = [
   { from: '2026-12-27', to: '2026-12-31' }, // grudzień
-  { from: '2027-01-03', to: '2027-01-10' }, // 3 Króli
+  { from: '2027-01-01', to: '2027-02-28' }, // Zima
 ];
 
 // 3) PAKIETY Z JACUZZI W CENIE – zielony komunikat pod kalendarzem (nie blokuje rezerwacji)

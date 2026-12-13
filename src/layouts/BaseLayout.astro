@@ -367,9 +367,9 @@ const ogLocale = { pl: 'pl_PL', en: 'en_GB', de: 'de_DE' }[lang];
         var MON_DE = ['Januar','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'];
         function lateHtml(l) {
           var d = new Date(l.date), day = d.getUTCDate(), m = d.getUTCMonth();
-          if (lang === 'en') return PKG_ICON + '<strong>Later check-out:</strong> on your departure day, ' + day + ' ' + MON_EN[m] + ', you can stay longer. Check-out is until ' + l.time + ' (normally 12:00).';
-          if (lang === 'de') return PKG_ICON + '<strong>Spätere Abreise:</strong> Am Abreisetag, dem ' + day + '. ' + MON_DE[m] + ', können Sie länger bleiben. Check-out bis ' + l.time + ' Uhr (normalerweise 12:00 Uhr).';
-          return PKG_ICON + '<strong>Późniejsze wymeldowanie:</strong> w dniu Twojego wyjazdu, ' + day + ' ' + MON_PL[m] + ', możesz zostać dłużej. Wymeldowanie do godz. ' + l.time + ' (standardowo do 12:00).';
+          if (lang === 'en') return PKG_ICON + '<strong>Later check-out:</strong> on ' + day + ' ' + MON_EN[m] + ' we are extending check-out time until ' + l.time + ' (normally 12:00).';
+          if (lang === 'de') return PKG_ICON + '<strong>Spätere Abreise:</strong> Am ' + day + '. ' + MON_DE[m] + ' verlängern wir die Check-out-Zeit bis ' + l.time + ' Uhr (normalerweise 12:00 Uhr).';
+          return PKG_ICON + '<strong>Późniejsze wymeldowanie:</strong> w dniu ' + day + ' ' + MON_PL[m] + ' wydłużamy godzinę wymeldowania do ' + l.time + ' (standardowo do 12:00).';
         }
 
         // Dopisek do pola „Uwagi”, zapisywany w rezerwacji, gdy jacuzzi jest rezerwowane warunkowo.

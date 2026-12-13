@@ -42,5 +42,5 @@ export const packageOffers: { from: string; to: string }[] = [
 // Gość widzi: „Późniejsze wymeldowanie: w dniu Twojego wyjazdu, 14 grudnia, możesz zostać dłużej.
 // Wymeldowanie do godz. 16:00 (standardowo do 12:00).”
 export const lateCheckouts: { date: string; time: string }[] = [
-  { date: '2026-12-14', time: '16:00' },
+  { date: '2027-02-14', time: '16:00' },
 ];

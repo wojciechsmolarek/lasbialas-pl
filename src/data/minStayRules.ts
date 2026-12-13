@@ -33,5 +33,4 @@ export const jacuzziNoticePeriods: { from: string; to: string }[] = [
 // to = dzień wyjazdu (ostatnia noc to dzień wcześniej).
 export const packageOffers: { from: string; to: string }[] = [
   { from: '2026-12-23', to: '2026-12-27' }, // Święta w lesie
-  { from: '2027-02-13', to: '2027-02-14' }, // Święta w lesie
 ];

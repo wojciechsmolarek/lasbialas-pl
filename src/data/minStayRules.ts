@@ -14,8 +14,8 @@ export const minStayRules: { from: string; to: string; minNights: number }[] = [
   { from: '2026-12-03', to: '2026-12-07', minNights: 3 }, // Mikołajki
   { from: '2026-12-23', to: '2026-12-27', minNights: 3 }, // Święta
   { from: '2027-01-03', to: '2027-01-10', minNights: 3 }, // 3 Króli
-  { from: '2027-02-11', to: '2027-01-15', minNights: 3 }, // Walentynki
-  { from: '2027-03-26', to: '2027-03-29', minNights: 3 }, // 3 Króli
+  { from: '2027-02-11', to: '2027-02-15', minNights: 3 }, // Walentynki
+
 ];
 
 // 2) JACUZZI ZIMĄ – komunikat informacyjny (nie blokuje rezerwacji)

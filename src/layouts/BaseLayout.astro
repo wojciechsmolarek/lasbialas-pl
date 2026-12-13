@@ -5,7 +5,7 @@ import BackToTop from '../components/ui/BackToTop.astro';
 import '../styles/global.css';
 import '../styles/dark.css';
 import lasbialas8 from '../assets/foto/lasbialas8.webp';
-import { minStayRules, jacuzziNoticePeriods, packageOffers } from '../data/minStayRules';
+import { minStayRules, jacuzziNoticePeriods, packageOffers, lateCheckouts } from '../data/minStayRules';
 
 interface Props {
   title: string;
@@ -314,7 +314,7 @@ const ogLocale = { pl: 'pl_PL', en: 'en_GB', de: 'de_DE' }[lang];
          1) minimalny pobyt: komunikat pod kalendarzem i blokada przejścia dalej, gdy pobyt jest za krótki;
          2) jacuzzi zimą: komunikat informacyjny pod polem jacuzzi (bez blokady);
          3) pakiety z jacuzzi w cenie: zielony komunikat pod kalendarzem (bez blokady). -->
-    <script is:inline define:vars={{ minStayRules, jacuzziNoticePeriods, packageOffers, lang }}>
+    <script is:inline define:vars={{ minStayRules, jacuzziNoticePeriods, packageOffers, lateCheckouts, lang }}>
       (function () {
         var DAY = 86400000;
         function toUTC(s) { var p = s.split('-'); return Date.UTC(+p[0], +p[1] - 1, +p[2]); }
@@ -360,14 +360,34 @@ const ogLocale = { pl: 'pl_PL', en: 'en_GB', de: 'de_DE' }[lang];
         };
         function packageHtml() { return PKG_ICON + (PKG_TEXT[lang] || PKG_TEXT.pl); }
 
+        // 4) Późniejsze wymeldowanie w wybranym dniu wyjazdu
+        var lates = lateCheckouts.map(function (r) { return { date: toUTC(r.date), time: r.time }; });
+        var MON_PL = ['stycznia','lutego','marca','kwietnia','maja','czerwca','lipca','sierpnia','września','października','listopada','grudnia'];
+        var MON_EN = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+        var MON_DE = ['Januar','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'];
+        function lateHtml(l) {
+          var d = new Date(l.date), day = d.getUTCDate(), m = d.getUTCMonth();
+          if (lang === 'en') return PKG_ICON + '<strong>Later check-out:</strong> on your departure day, ' + day + ' ' + MON_EN[m] + ', you can stay longer. Check-out is until ' + l.time + ' (normally 12:00).';
+          if (lang === 'de') return PKG_ICON + '<strong>Spätere Abreise:</strong> Am Abreisetag, dem ' + day + '. ' + MON_DE[m] + ', können Sie länger bleiben. Check-out bis ' + l.time + ' Uhr (normalerweise 12:00 Uhr).';
+          return PKG_ICON + '<strong>Późniejsze wymeldowanie:</strong> w dniu Twojego wyjazdu, ' + day + ' ' + MON_PL[m] + ', możesz zostać dłużej. Wymeldowanie do godz. ' + l.time + ' (standardowo do 12:00).';
+        }
+
         // Dopisek do pola „Uwagi”, zapisywany w rezerwacji, gdy jacuzzi jest rezerwowane warunkowo.
         var NOTE = {
           pl: 'Jacuzzi rezerwowane warunkowo: przy silnych lub długotrwałych mrozach może być niedostępne, dostępność zostanie potwierdzona przed przyjazdem.',
           en: 'Jacuzzi booked conditionally: may be unavailable during severe or prolonged frost, availability will be confirmed before arrival.',
           de: 'Whirlpool unter Vorbehalt gebucht: bei starkem oder anhaltendem Frost möglicherweise nicht verfügbar, die Verfügbarkeit wird vor der Anreise bestätigt.'
         };
-        var NOTE_PREFIXES = ['Jacuzzi rezerwowane warunkowo', 'Jacuzzi booked conditionally', 'Whirlpool unter Vorbehalt gebucht'];
-        function syncNote(show) {
+        var NOTE_PREFIXES = ['Jacuzzi rezerwowane warunkowo', 'Jacuzzi booked conditionally', 'Whirlpool unter Vorbehalt gebucht',
+          'Późniejsze wymeldowanie', 'Later check-out', 'Spätere Abreise'];
+        // Dopisek do pola „Uwagi” przy późniejszym wymeldowaniu, np. „Późniejsze wymeldowanie: do godz. 16:00 (14.12)”.
+        function lateNote(l) {
+          var d = new Date(l.date), dm = d.getUTCDate() + '.' + (d.getUTCMonth() + 1);
+          if (lang === 'en') return 'Later check-out: until ' + l.time + ' (' + dm + ')';
+          if (lang === 'de') return 'Spätere Abreise: bis ' + l.time + ' Uhr (' + dm + '.)';
+          return 'Późniejsze wymeldowanie: do godz. ' + l.time + ' (' + dm + ')';
+        }
+        function syncNote(show, extra) {
           var ta = document.querySelector('#bookero-plugin .params-section textarea') || document.querySelector('#bookero-plugin .field textarea');
           if (!ta || document.activeElement === ta) return; // nie ruszamy pola, gdy gość w nim pisze
           var kept = ta.value.split('\n').filter(function (l) {
@@ -375,6 +395,7 @@ const ogLocale = { pl: 'pl_PL', en: 'en_GB', de: 'de_DE' }[lang];
           });
           while (kept.length && kept[kept.length - 1].trim() === '') kept.pop();
           if (show) kept.push(NOTE[lang] || NOTE.pl);
+          if (extra) kept.push(extra);
           var value = kept.join('\n');
           if (value !== ta.value) {
             ta.value = value;
@@ -424,7 +445,7 @@ const ogLocale = { pl: 'pl_PL', en: 'en_GB', de: 'de_DE' }[lang];
             box = document.createElement('div');
             box.id = id;
             box.setAttribute('role', id === 'lb-minstay-msg' ? 'alert' : 'status');
-            box.style.cssText = id === 'lb-jacuzzi-msg' ? INFO_STYLE : id === 'lb-package-msg' ? PKG_STYLE : BOX_STYLE;
+            box.style.cssText = id === 'lb-jacuzzi-msg' ? INFO_STYLE : (id === 'lb-package-msg' || id === 'lb-late-msg') ? PKG_STYLE : BOX_STYLE;
           }
           if (isHtml) { if (box.innerHTML !== html) box.innerHTML = html; } else if (box.textContent !== html) { box.textContent = html; }
           if (box.previousElementSibling !== anchor) anchor.insertAdjacentElement('afterend', box);
@@ -452,6 +473,13 @@ const ogLocale = { pl: 'pl_PL', en: 'en_GB', de: 'de_DE' }[lang];
             document.getElementById('lb-minstay-msg') || document.querySelector('#bookero-plugin .calendar-wrapper') || document.querySelector('#bookero-plugin .submit-section'),
             pkg ? packageHtml() : '', true);
 
+          // 4) późniejsze wymeldowanie: tylko gdy dzień wyjazdu = wskazana data
+          var late = null;
+          if (dep !== null) lates.forEach(function (l) { if (l.date === dep) late = l; });
+          place('lb-late-msg',
+            document.getElementById('lb-package-msg') || document.getElementById('lb-minstay-msg') || document.querySelector('#bookero-plugin .calendar-wrapper') || document.querySelector('#bookero-plugin .submit-section'),
+            late ? lateHtml(late) : '', true);
+
           // 2) jacuzzi zimą
           var field = jacuzziField();
           var showJacuzzi = false;
@@ -459,7 +487,7 @@ const ogLocale = { pl: 'pl_PL', en: 'en_GB', de: 'de_DE' }[lang];
             showJacuzzi = jacuzziPeriods.some(function (p) { return overlaps(dep, p); });
           }
           place('lb-jacuzzi-msg', field, showJacuzzi ? jacuzziHtml() : '', true);
-          syncNote(showJacuzzi);
+          syncNote(showJacuzzi, late ? lateNote(late) : '');
         }
 
         // Blokada przycisku „Przejdź do podsumowania” / „Wyślij”, dopóki pobyt jest za krótki.
@@ -481,7 +509,7 @@ const ogLocale = { pl: 'pl_PL', en: 'en_GB', de: 'de_DE' }[lang];
         new MutationObserver(function (list) {
           for (var i = 0; i < list.length; i++) {
             var t = list[i].target;
-            if (t.closest && (t.closest('#lb-minstay-msg') || t.closest('#lb-jacuzzi-msg') || t.closest('#lb-package-msg'))) continue;
+            if (t.closest && (t.closest('#lb-minstay-msg') || t.closest('#lb-jacuzzi-msg') || t.closest('#lb-package-msg') || t.closest('#lb-late-msg'))) continue;
             if (t.closest && t.closest('#bookero-plugin')) { schedule(); return; }
             // Formularz Bookero dodany do strony w całości (np. przy pierwszym otwarciu)
             if (list[i].type === 'childList' && t.querySelector && t.querySelector('#bookero-plugin')) { schedule(); return; }

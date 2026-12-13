@@ -34,3 +34,13 @@ export const jacuzziNoticePeriods: { from: string; to: string }[] = [
 export const packageOffers: { from: string; to: string }[] = [
   { from: '2026-12-23', to: '2026-12-27' }, // Święta w lesie
 ];
+
+// 4) PÓŹNIEJSZE WYMELDOWANIE – zielony komunikat pod kalendarzem (nie blokuje rezerwacji)
+// date = dzień wyjazdu, time = godzina wymeldowania (standardowo 12:00).
+// Komunikat pojawia się TYLKO wtedy, gdy wybrany pobyt kończy się dokładnie w tym dniu.
+// Jeśli gość tylko nocuje w tym dniu, a wyjeżdża później, komunikatu nie ma.
+// Gość widzi: „Późniejsze wymeldowanie: w dniu Twojego wyjazdu, 14 grudnia, możesz zostać dłużej.
+// Wymeldowanie do godz. 16:00 (standardowo do 12:00).”
+export const lateCheckouts: { date: string; time: string }[] = [
+  { date: '2026-12-14', time: '16:00' },
+];

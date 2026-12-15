@@ -1,12 +1,18 @@
-// OCENY GOŚCI Z PORTALI – edytuj tylko ten plik.
+// OCENY GOŚCI W PASKU NA GÓRZE STRONY – NIE EDYTUJ TEGO PLIKU.
 //
-// Pokazywane w pasku ocen na górze strony głównej (PL / EN / DE).
-// score = ocena, max = skala portalu (5 lub 10), count = liczba opinii.
-// Airbnb: oba domki razem (D1 12 opinii + D2 21 opinii, oba 5,0).
+// Oceny i liczby opinii zmieniasz tylko w src/data/platformRatings.ts.
+// Ten plik bierze je stamtąd, więc pasek na górze strony i logotypy z ocenami
+// w sekcji „Opinie gości znajdziesz również na” zawsze pokazują to samo.
+// Airbnb: oba domki razem (liczby opinii D1 i D2 dodają się same, ocena to średnia ważona).
+
+import { platformRatings as p } from './platformRatings';
+
+const airbnbCount = p.airbnb1.count + p.airbnb2.count;
+const airbnbScore = (p.airbnb1.rating * p.airbnb1.count + p.airbnb2.rating * p.airbnb2.count) / airbnbCount;
 
 export const ratings = [
-  { name: 'Google', score: 5.0, max: 5, count: 43 },
-  { name: 'Booking.com', score: 9.9, max: 10, count: 32 },
-  { name: 'Airbnb', score: 5.0, max: 5, count: 33 },
-  { name: 'AlohaCamp', score: 4.9, max: 5, count: 19 },
+  { name: 'Google', score: p.google.rating, max: p.google.scale, count: p.google.count },
+  { name: 'Booking.com', score: p.booking.rating, max: p.booking.scale, count: p.booking.count },
+  { name: 'Airbnb', score: Math.round(airbnbScore * 10) / 10, max: 5, count: airbnbCount },
+  { name: 'AlohaCamp', score: p.alohacamp.rating, max: p.alohacamp.scale, count: p.alohacamp.count },
 ];

@@ -7,15 +7,15 @@
 // Pusta lista [] = „brak wolnych terminów” dla danego domku.
 
 // Data ostatniej aktualizacji terminów (pokazywana w boksie).
-export const updated = '2026-11-22';
+export const updated = '2026-12-15';
 
 // Minimalny pobyt (liczba dób).
 export const minNights = 2;
 
 export const d1: string[][] = [
-  ['2026-12-17', '2026-12-21'],
+  ['2026-12-18', '2026-12-21'],
 ];
 
 export const d2: string[][] = [
-  ['2026-12-17', '2026-12-27'],
+  ['2026-12-18', '2026-12-27'],
 ];

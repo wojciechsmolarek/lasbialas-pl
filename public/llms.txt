@@ -1,65 +1,45 @@
 # LAS BIALA'S
 
-> Boutique adults-only cottages with private jacuzzi and Finnish sauna in the heart of the Notecka Forest, Poland.
+> Two identical adults-only (18+) holiday cottages (D1 and D2) with a Finnish sauna and an optional private jacuzzi, in the Notecka Forest (Puszcza Notecka) by Lake Białe, in the village of Biała (Wieleń municipality), Poland. No pets. Direct booking on the website.
 
-## Summary
+## Key facts
 
-- [Homepage](https://lasbialas.pl/): Main website and direct booking.
-- [English Website](https://lasbialas.pl/en/): English version.
-- [German Website](https://lasbialas.pl/de/): German version.
-- [Guest Guide](https://lasbialas.pl/info/en/): Information for guests before arrival and during stay.
+- Two identical cottages, D1 and D2, each for 1–4 guests, rented exclusively.
+- Adults only (18+). Pets are not allowed.
+- Minimum stay: 2 nights (longer minimum in selected holiday periods).
+- Check-in from 16:00, check-out until 12:00.
+- Finnish sauna: available all year round, free of charge for guests, used privately at a booked time.
+- Private jacuzzi at each cottage: optional, paid extra. In winter it is booked conditionally: during severe or prolonged frost it may be unavailable, availability is confirmed before arrival and no fee is charged if it cannot be used.
+- Cold plunge tub (barrel with cold water) next to the sauna; not available during heavy frost.
+- Bicycles and grill for guests; SUP boards from May to October.
+- Lake Białe beach is a few minutes' walk away; forest roads and cycling trails start at the cottages.
+- No extra charges for electricity, water or final cleaning.
 
-## Accommodation
+## Website
 
-- [Cottages Overview](https://lasbialas.pl/info/en/#/before-arrival): Overview of the two cottages.
-- [Cottage Equipment](https://lasbialas.pl/info/en/#/before-arrival): Amenities and equipment.
-- [Adults Only Policy](https://lasbialas.pl/en/): Adults-only (18+) accommodation concept.
-- [House Rules](https://lasbialas.pl/en/terms-and-conditions): Property regulations and stay conditions.
+- [Homepage (PL)](https://lasbialas.pl/): Main website, direct booking, availability, prices and offers.
+- [English website](https://lasbialas.pl/en/): Cottages, sauna and jacuzzi, prices, available dates, FAQ, location and booking form in English.
+- [German website](https://lasbialas.pl/de/): German version of the website.
+- [Guest reviews](https://lasbialas.pl/en/reviews): Reviews from Google, Booking.com, Airbnb and AlohaCamp.
+- [Terms and conditions](https://lasbialas.pl/en/terms-and-conditions): Booking, payment, cancellation and stay rules.
+- [Privacy policy](https://lasbialas.pl/en/privacy-policy): Personal data processing.
 
-## Wellness
+## Guest Guide
 
-- [Private Jacuzzi](https://lasbialas.pl/info/en/#/on-site/1026): Private jacuzzi available with every cottage.
-- [Finnish Sauna](https://lasbialas.pl/info/en/#/on-site/1049): Sauna facilities.
-- [Cooling Tub](https://lasbialas.pl/info/en/#/on-site/1063): Cold-water recovery area.
+The guide is a single-page web app: all topics are tiles on one page and their content opens dynamically, so it has no separate URL per topic. Link to the guide homepage in the guest's language. Topics, as named on the tiles:
 
-## Activities
-
-- [Trekking Bicycles](https://lasbialas.pl/info/en/#/on-site/1074): Bicycles available for guests.
-- [SUP Boards](https://lasbialas.pl/info/en/#/on-site/1077): Paddleboarding equipment.
-- [Forest Walks](https://lasbialas.pl/blog/przewodnik-po-wydmach/): Hiking and walking inspiration.
-- [Nature Activities](https://lasbialas.pl/blog/splyw-rzeka-drawa/): Outdoor recreation ideas.
-
-## Local Area
-
-- [Nearby Attractions](https://lasbialas.pl/info/en/#/on-site/1119): Recommended places to visit.
-- [Restaurants and Local Food](https://lasbialas.pl/info/en/#/on-site/1121): Dining recommendations.
-- [Biała Village](https://lasbialas.pl/info/en/#/on-site/1115): Local information.
-
-## Booking
-
-- [Direct Booking](https://lasbialas.pl/): Reserve directly with the property.
-- [Availability Calendar](https://lasbialas.pl/): Check available dates.
-- [Pricing](https://lasbialas.pl/): Current rates and offers.
-
-## Guest Information
-
-- [Guest Guide PL](https://lasbialas.pl/info): Polish guide.
-- [Guest Guide EN](https://lasbialas.pl/info/en/): English guide.
-- [Guest Guide DE](https://lasbialas.pl/info/de/): German guide.
-- [Arrival Information](https://lasbialas.pl/info/en/#/before-arrival): Arrival instructions.
-- [Directions](https://lasbialas.pl/info/en/#/before-arrival/1038): How to reach the property.
+- [Guest Guide EN](https://lasbialas.pl/info/en/): "Before Arrival" tab – Basic information (Check-in and check-out time, Kitchen, Bed, Keys, Parking, Fees, Good to know), How to get there (Car, Train), Terms & conditions (Adults only, Wine glasses – party rules, Pets are not allowed). "On Site" tab – Basic information (Heating, Shower, Waste, Check-Out), Facilities (Jacuzzi, Sauna, Cold plunge tub, Grill, Bicycles, SUP), Internet & entertainment (Wi-Fi, TV, Games), Local area (Shop, Surroundings, Restaurant).
+- [Gästeführer DE](https://lasbialas.pl/info/de/): Tab "Vor der Anreise" – Grundinformationen (Check-in, Bett, Schlüssel, Parkplatz, Gebühren, Gut zu wissen), Anfahrt (Auto, Zug), Hausordnung und Regeln (Adults only, Weingläser, Haustiere sind nicht erlaubt, Hausordnung). Tab "Vor Ort" – Grundinformationen (Heizung, Küche, Dusche Bad, Abfälle, Check-Out), Annehmlichkeiten (Whirlpool, Sauna, Tauchbottich, Grill, Fahrräder, SUP), Internet und Unterhaltung (Wi-Fi, TV, Spiele und Bücher), Umgebung (Laden, Umgebung, Essen & Trinken).
+- [Przewodnik PL](https://lasbialas.pl/info/): Zakładka „Przed przyjazdem” – Informacje podstawowe (Doba, Sypialnie / Łóżka, Klucze / Check-in, Parking, Opłaty, Warto wiedzieć), Dojazd (Samochód, Pociąg), Regulamin i zasady (Miejsce 18+, Imprezy, Zwierzęta, Regulamin). Zakładka „Na miejscu” – Informacje podstawowe (Ogrzewanie, Kuchnia, Łazienka, Odpady, Check-out), Udogodnienia (Jacuzzi, Sauna, Balia, Grill, Rowery, SUP), Internet i rozrywka (Wi-Fi, Telewizor, Gry i książki), Okolica (Sklep, Miejsca, Gastronomia).
 
 ## Blog
 
-- [LAS BIALA'S Blog](https://lasbialas.pl/blog): Articles about the Notecka Forest, nature and local attractions.
+- [LAS BIALA'S Blog](https://lasbialas.pl/blog): Articles (in Polish) about the Notecka Forest, nature and local attractions.
+- [Inland dunes guide](https://lasbialas.pl/blog/przewodnik-po-wydmach/): Hiking and walking in the Notecka Forest dunes.
+- [Drawa river kayaking](https://lasbialas.pl/blog/splyw-rzeka-drawa/): Kayaking trips on the Drawa river.
 
 ## Contact
 
-- [Website](https://lasbialas.pl/): Official website.
-- [Email](mailto:domki@lasbialas.pl): Contact email.
-- [WhatsApp](https://wa.me/48660194187): Direct contact via WhatsApp.
-
-## Additional Resources
-
-- [Photo Gallery](https://lasbialas.pl/): Property photos.
-- [Special Offers](https://lasbialas.pl/): Seasonal promotions.
+- [Email](mailto:domki@lasbialas.pl): domki@lasbialas.pl
+- [Phone](tel:+48789773285): +48 789 773 285
+- [WhatsApp](https://wa.me/48660194187): +48 660 194 187

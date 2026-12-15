@@ -6,6 +6,12 @@ on:
   # Wyzwalacz nasłuchujący sygnału z WordPressa
   repository_dispatch:
     types: [wordpress_publish]
+  # Codzienne wdrożenie po północy: aktualizuje datę w boksie „Wolne terminy” i usuwa terminy, które minęły.
+  # Czas w UTC: 23:07 UTC = 0:07 w zimie, 1:07 w lecie (czas polski).
+  schedule:
+    - cron: '7 23 * * *'
+  # Przycisk „Run workflow” w zakładce Actions (ręczne wdrożenie)
+  workflow_dispatch:
 
 # Zabezpieczenie przed jednoczesnym uruchomieniem dwóch deployów na raz
 concurrency:

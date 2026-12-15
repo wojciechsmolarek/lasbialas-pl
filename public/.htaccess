@@ -27,7 +27,7 @@ DirectorySlash Off
 RewriteEngine On
 RewriteBase /
 
-# Canonical host: www.lasbialas.pl -> lasbialas.pl (301). Musi być pierwsza, żeby był jeden skok.
+# Canonical host: wersja z www -> wersja bez www (301). Musi być pierwsza, żeby był jeden skok.
 # (Przekierowanie http -> https robi Seohost w panelu.)
 RewriteCond %{HTTP_HOST} ^www\.lasbialas\.pl$ [NC]
 RewriteRule ^(.*)$ https://lasbialas.pl/$1 [R=301,L]
@@ -53,4 +53,15 @@ RewriteRule ^en/$ en.html [L]
 RewriteRule ^de/$ de.html [L]
 
 # Clean URLs -> fizyczne pliki .html (również dla ścieżek zagnieżdżonych)
-RewriteCond %{DOCUMENT_ROOT}%{REQUEST_
+RewriteCond %{DOCUMENT_ROOT}%{REQUEST_URI}.html -f
+RewriteRule ^(.+)$ $1.html [L]
+
+# Przekierowania zewnętrzne na WordPress /info/
+RewriteRule ^dojazd/?$ https://lasbialas.pl/info/#/przed-przyjazdem/38 [R=301,L]
+RewriteRule ^dojazd\.html$ https://lasbialas.pl/info/#/przed-przyjazdem/38 [R=301,L]
+RewriteRule ^en/local-directions/?$ https://lasbialas.pl/info/en/#/before-arrival/1038 [R=301,L]
+RewriteRule ^en/local-directions\.html$ https://lasbialas.pl/info/en/#/before-arrival/1038 [R=301,L]
+RewriteRule ^de/anfahrt-vor-ort/?$ https://lasbialas.pl/info/de/#/vor-der-anreise/721 [R=301,L]
+RewriteRule ^de/anfahrt-vor-ort\.html$ https://lasbialas.pl/info/de/#/vor-der-anreise/721 [R=301,L]
+
+ErrorDocument 404 /404.html

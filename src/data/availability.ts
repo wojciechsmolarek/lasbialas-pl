@@ -6,8 +6,10 @@
 // Terminy, które już minęły, znikają same przy kolejnym wdrożeniu strony.
 // Pusta lista [] = „brak wolnych terminów” dla danego domku.
 
-// Data ostatniej aktualizacji terminów (pokazywana w boksie).
-export const updated = '2026-12-15';
+// Data aktualizacji pokazywana w boksie USTAWIA SIĘ SAMA: to dzień ostatniego wdrożenia strony (czas polski).
+// Strona wdraża się automatycznie codziennie po północy (.github/workflows/main.yml), więc data zmienia się
+// codziennie, a terminy, które minęły, znikają. Nie trzeba jej tu wpisywać.
+export const updated = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Warsaw' }).format(new Date());
 
 // Minimalny pobyt (liczba dób).
 export const minNights = 2;

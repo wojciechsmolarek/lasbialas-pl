@@ -129,8 +129,8 @@ function nightsLabel(n: number) {
 }
 
 // Terminy, które się skończyły, pomijamy. Jeśli przyjazd już minął, liczymy od dziś.
-const now = new Date();
-const today = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate()));
+// „Dziś” liczone w czasie polskim (nocne wdrożenie startuje, gdy w UTC jest jeszcze poprzedni dzień).
+const today = parseDate(new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Warsaw' }).format(new Date()));
 
 function buildRanges(list: string[][]) {
   const out: { label: string; nights: string }[] = [];

@@ -27,12 +27,13 @@ const t = {
       ['3 doby', price3Nights + ' zł *'],
       ['2 doby', price2Nights + ' zł'],
     ],
-    stayHours: 'Doba pobytu trwa od 16:00 do 12:00 (poza sezonem letnim możliwość ustalenia innych godzin). Nie pobieramy opłat licznikowych ani opłat za sprzątanie. Wystawiamy faktury VAT.',
     notes: [
+      'Doba pobytu: zameldowanie od <b>16:00</b>, wymeldowanie do <b>12:00</b>. Poza sezonem letnim godziny można ustalić indywidualnie.',
       'Minimalny pobyt to <b>2 doby</b>, nie wynajmujemy na jedną noc. W&nbsp;okresie świąt i długich weekendów minimalny pobyt może być dłuższy.',
       'Dopłata za 3. i 4. osobę: <b>+' + extraPersonPrice + ' zł</b> za osobę za dobę.',
       'Przy rezerwacji pobieramy <b>zadatek 30%</b>, nie mniej niż 450 zł. Pozostałą kwotę możesz zapłacić na miejscu. Dla wygody możesz też wpłacić całą kwotę przed przyjazdem.',
       'Na wybrane terminy może być wymagana płatność całej kwoty z góry.',
+      'Nie pobieramy dodatkowych opłat za media ani za sprzątanie. Wystawiamy faktury VAT.',
       'Metody płatności: <b>przelew, BLIK, PayPal</b> lub gotówka na miejscu.',
     ],
     footnote: '* rabat naliczany automatycznie w systemie rezerwacji.',
@@ -59,12 +60,13 @@ const t = {
       ['3 nights', price3Nights + ' PLN *'],
       ['2 nights', price2Nights + ' PLN'],
     ],
-    stayHours: 'Check-in from 4:00 PM, check-out by noon (outside the summer season, other times can be arranged). No utility or cleaning fees. VAT invoices available.',
     notes: [
+      'Check-in from <b>4:00 PM</b>, check-out by <b>noon</b>. Outside the summer season, other times can be arranged.',
       'Minimum stay is <b>2 nights</b>, one-night stays are not available. During holidays and long weekends the minimum stay may be longer.',
       'Extra charge for the 3rd and 4th guest: <b>+' + extraPersonPrice + ' PLN</b> per person per night.',
       'When booking, we charge a <b>30% deposit</b>, at least 450 PLN. You can pay the remaining amount on site. For convenience, you can also pay the full amount before arrival.',
       'For selected dates, full payment in advance may be required.',
+      'No extra charges for utilities or cleaning. VAT invoices available.',
       'Payment methods: <b>bank transfer, BLIK, PayPal</b> or cash on site.',
     ],
     footnote: '* Discount is applied automatically in the booking system.',
@@ -90,12 +92,13 @@ const t = {
       ['3 Nächte', price3Nights + ' PLN *'],
       ['2 Nächte', price2Nights + ' PLN'],
     ],
-    stayHours: 'Anreise ab 16:00 Uhr, Abreise bis 12:00 Uhr (außerhalb der Sommersaison sind andere Zeiten nach Absprache möglich). Es fallen keine Verbrauchs- oder Reinigungsgebühren an. Wir stellen Rechnungen mit MwSt. aus.',
     notes: [
+      'Anreise ab <b>16:00 Uhr</b>, Abreise bis <b>12:00 Uhr</b>. Außerhalb der Sommersaison sind andere Zeiten nach Absprache möglich.',
       'Der Mindestaufenthalt beträgt <b>2 Nächte</b>, Buchungen für nur eine Nacht sind nicht möglich. An Feiertagen und langen Wochenenden kann der Mindestaufenthalt länger sein.',
       'Aufpreis für die 3. und 4. Person: <b>+' + extraPersonPrice + ' PLN</b> pro Person und Nacht.',
       'Bei der Buchung erheben wir eine <b>Anzahlung von 30 %</b>, mindestens 450 PLN. Den Restbetrag können Sie vor Ort bezahlen. Sie können den Gesamtbetrag aber auch bequem vor der Anreise überweisen.',
       'Für ausgewählte Termine kann die Zahlung des Gesamtbetrags im Voraus erforderlich sein.',
+      'Keine zusätzlichen Gebühren für Strom, Wasser oder Reinigung. Wir stellen Rechnungen mit MwSt. aus.',
       'Zahlungsmethoden: <b>Banküberweisung, BLIK, PayPal</b> oder Barzahlung vor Ort.',
     ],
     footnote: '* Der Rabatt wird automatisch im Buchungssystem angewendet.',
@@ -194,8 +197,6 @@ const tdClass = 'h-[60px] p-[6px] border-2 border-white align-middle max-[768px]
     .lb-pay-chip { display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 10px; background: #fff; border: 1px solid #ccc; border-radius: 6px; font-size: 14px; color: #272727; line-height: 1; }
   </style>
 
-  {/* Stay hours */}
-  <p class="text-base max-[768px]:text-[1rem] leading-[1.6] mt-6 mb-6" set:html={t.stayHours}></p>
 
   {/* Free items */}
   <h2 class="text-[24px] max-[768px]:text-[1.2rem] mt-10 mb-5 text-brand-black font-bold">{t.freeTitle}</h2>

@@ -5,6 +5,9 @@ import balia from '../../assets/foto/balia.jpg';
 import rowery from '../../assets/foto/rowery.webp';
 import grill from '../../assets/foto/grill.webp';
 import sup from '../../assets/foto/sup.webp';
+import { Image } from 'astro:assets';
+import blikLogo from '../../assets/images/payments/blik.webp';
+import paypalLogo from '../../assets/images/payments/paypal.webp';
 import ImageHints from '../ui/ImageHints.astro';
 import { imageHint, insertHint } from '../ui/imageHint';
 import { priceYear, priceFrom4Nights, price3Nights, price2Nights, extraPersonPrice } from '../../data/pricing';
@@ -29,10 +32,11 @@ const t = {
       'Minimalny pobyt to <b>2 doby</b>, nie wynajmujemy na jedną noc.',
       'W okresie świąt i długich weekendów minimalny pobyt może być dłuższy.',
       '3. i 4. osoba: <b>+' + extraPersonPrice + ' zł</b> za osobę za dobę.',
-      'Płatność: <b>przelew, BLIK na telefon lub PayPal</b>. Przy rezerwacji wpłacasz zadatek albo całą kwotę. Na miejscu możesz dopłacić gotówką, np. resztę kwoty lub jacuzzi.',
+      'Płatność: <b>przelew, BLIK na telefon lub PayPal</b>. Przy rezerwacji wpłacasz zadatek 30% albo, jeśli wolisz, od razu całą kwotę. W wybranych okresach obowiązuje płatność całości z góry. Pozostałą kwotę możesz zapłacić na miejscu gotówką, przelewem, BLIK-iem lub przez PayPal.',
     ],
     footnote: '* rabat naliczany automatycznie w systemie rezerwacji.',
     infoTitle: 'Dobrze wiedzieć',
+    transfer: 'Przelew',
     reserve: 'Rezerwuj',
     freeTitle: 'Bezpłatnie dla gości',
     freeItems: ['sauna', 'balia z wodą do schładzania', 'szlafroki i ręczniki do sauny', '4 rowery trekkingowe', 'murowany grill', 'węgiel i podpałka do grilla', '4 deski SUP (od maja do października)'],
@@ -59,10 +63,11 @@ const t = {
       'Minimum stay is <b>2 nights</b>, one-night stays are not available.',
       'During holidays and long weekends the minimum stay may be longer.',
       '3rd and 4th guest: <b>+' + extraPersonPrice + ' PLN</b> per person per night.',
-      'Payment: <b>bank transfer, BLIK mobile payment or PayPal</b>. When booking, you pay a deposit or the full amount. On site, you can pay the rest in cash, e.g. the remaining balance or the jacuzzi.',
+      'Payment: <b>bank transfer, BLIK mobile payment or PayPal</b>. When booking, you pay a 30% deposit or, if you prefer, the full amount. In selected periods, full payment in advance is required. You can pay the remaining amount on site in cash, by bank transfer, BLIK or PayPal.',
     ],
     footnote: '* Discount is applied automatically in the booking system.',
     infoTitle: 'Good to know',
+    transfer: 'Bank transfer',
     reserve: 'Book Now',
     freeTitle: 'Free for Guests',
     freeItems: ['sauna', 'cold water tub for cooling down', 'bathrobes and sauna towels', '4 trekking bikes', 'brick barbecue grill', 'charcoal and fire starters', '4 SUP boards (from May to October)'],
@@ -88,10 +93,11 @@ const t = {
       'Der Mindestaufenthalt beträgt <b>2 Nächte</b>, Buchungen für nur eine Nacht sind nicht möglich.',
       'An Feiertagen und langen Wochenenden kann der Mindestaufenthalt länger sein.',
       '3. und 4. Person: <b>+' + extraPersonPrice + ' PLN</b> pro Person und Nacht.',
-      'Zahlung: <b>Banküberweisung, BLIK oder PayPal</b>. Bei der Buchung zahlen Sie eine Anzahlung oder den Gesamtbetrag. Vor Ort können Sie den Rest bar bezahlen, z. B. den Restbetrag oder den Whirlpool.',
+      'Zahlung: <b>Banküberweisung, BLIK oder PayPal</b>. Bei der Buchung zahlen Sie eine Anzahlung von 30 % oder, wenn Sie möchten, sofort den Gesamtbetrag. In ausgewählten Zeiträumen ist die vollständige Zahlung im Voraus erforderlich. Den Restbetrag können Sie vor Ort bar, per Überweisung, BLIK oder PayPal bezahlen.',
     ],
     footnote: '* Der Rabatt wird automatisch im Buchungssystem angewendet.',
     infoTitle: 'Gut zu wissen',
+    transfer: 'Überweisung',
     reserve: 'Reservieren',
     freeTitle: 'Kostenlos für Gäste',
     freeItems: ['Sauna', 'Kaltwasserbottich zum Abkühlen', 'Bademäntel und Saunatücher', '4 Trekkingräder', 'gemauerter Grill', 'Holzkohle und Grillanzünder', '4 SUP-Boards (von Mai bis Oktober)'],
@@ -170,7 +176,20 @@ const tdClass = 'h-[60px] p-[6px] border-2 border-white align-middle max-[768px]
         <li class="relative leading-[1.5] before:content-[''] before:absolute before:-left-[16px] before:top-[0.6em] before:w-[6px] before:h-[6px] before:rounded-full before:bg-[#2F6940]" set:html={note}></li>
       ))}
     </ul>
+    {/* Metody płatności: przelew (ikona), BLIK i PayPal (oficjalne logotypy). Białe „chipy”, żeby logotypy były czytelne też w trybie nocnym. */}
+    <div class="lb-pay flex flex-wrap items-center gap-2 pl-[28px] mt-3">
+      <span class="lb-pay-chip">
+        <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#272727" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10l9-6 9 6"/><path d="M4 10h16"/><path d="M6 10v8M10 10v8M14 10v8M18 10v8"/><path d="M3 20h18"/></svg>
+        <span>{t.transfer}</span>
+      </span>
+      <span class="lb-pay-chip"><Image src={blikLogo} alt="BLIK" height={20} width={Math.round(20 * blikLogo.width / blikLogo.height)} format="webp" densities={[1, 2]} loading="lazy" decoding="async" class="block h-[20px] w-auto" /></span>
+      <span class="lb-pay-chip"><Image src={paypalLogo} alt="PayPal" height={18} width={Math.round(18 * paypalLogo.width / paypalLogo.height)} format="webp" densities={[1, 2]} loading="lazy" decoding="async" class="block h-[18px] w-auto" /></span>
+    </div>
   </div>
+
+  <style>
+    .lb-pay-chip { display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 10px; background: #fff; border: 1px solid #ccc; border-radius: 6px; font-size: 14px; color: #272727; line-height: 1; }
+  </style>
 
   {/* Stay hours */}
   <p class="text-base max-[768px]:text-[1rem] leading-[1.6] mt-6 mb-6" set:html={t.stayHours}></p>

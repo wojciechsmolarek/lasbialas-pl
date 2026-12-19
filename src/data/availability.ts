@@ -15,9 +15,9 @@ export const updated = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Wars
 export const minNights = 2;
 
 export const d1: string[][] = [
-  ['2026-12-18', '2026-12-21'],
+  ['2027-01-05', '2027-01-10'],
 ];
 
 export const d2: string[][] = [
-  ['2026-12-18', '2026-12-27'],
+  ['2026-12-21', '2026-12-27'],
 ];

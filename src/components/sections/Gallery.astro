@@ -7,8 +7,8 @@ import lasbialas3 from '../../assets/foto/lasbialas3.webp';
 import lasbialas4 from '../../assets/foto/lasbialas4.webp';
 import lasbialas5 from '../../assets/foto/lasbialas5.webp';
 import lasbialas6 from '../../assets/foto/lasbialas6.webp';
-import lasbialas7 from '../../assets/foto/lasbialas7.webp';
 import lasbialas8 from '../../assets/foto/lasbialas8.webp';
+import sauna1 from '../../assets/foto/sauna1.webp';
 
 interface Props {
   lang: 'pl' | 'en' | 'de';
@@ -35,8 +35,8 @@ const galleryImages = [
     fetchpriority: 'high'
   },
   {
-    src: lasbialas7,
-    alt: lang === 'pl' ? 'Sauna Las Biala\'s w lesie' : lang === 'en' ? 'Las Biala\'s sauna in the forest' : 'Las Biala\'s Sauna im Wald',
+    src: sauna1,
+    alt: lang === 'pl' ? 'Wnętrze sauny fińskiej Las Biala\'s' : lang === 'en' ? 'Inside the Las Biala\'s Finnish sauna' : 'Innenraum der finnischen Sauna von Las Biala\'s',
     tooltip: t('gallery.sauna'),
     index: 6,
     loading: 'eager' as const,

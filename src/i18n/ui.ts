@@ -76,9 +76,9 @@ export const ui = {
     de: 'Ferienhäuser Las Biala\'s in der Puszcza Notecka.'
   },
   'gallery.sauna': {
-    pl: 'Sauna fińska dla gości, w cenie pobytu.',
-    en: 'Finnish sauna for guests, included in the stay.',
-    de: 'Finnische Sauna für Gäste, im Preis inbegriffen.'
+    pl: 'Sauna fińska, bezpłatna dla gości.',
+    en: 'Finnish sauna, free for guests.',
+    de: 'Finnische Sauna, für Gäste kostenlos.'
   },
   'gallery.bedrooms': {
     pl: 'Dwie sypialnie z podwójnymi łóżkami 140 × 200 cm.',
@@ -160,9 +160,9 @@ export const ui = {
     de: 'Finnische Sauna für Gäste'
   },
   'section.sauna_desc': {
-    pl: 'Sauna fińska działa przez cały rok i jest w cenie pobytu. Ma przebieralnię, głośnik Bluetooth i oświetlenie LED, a obok, na tarasie wśród sosen, strefę wypoczynku z balią do schładzania lub morsowania. Balię przygotowujemy na życzenie zgłoszone podczas rezerwacji. Sauna jest wspólna dla dwóch domków, ale podczas sesji korzystasz z niej wyłącznie we własnym gronie. Nagrzewamy ją na umówioną godzinę, a szlafroki i ręczniki do sauny czekają w domku.',
-    en: 'The Finnish sauna is open all year round and included in the stay. It has a changing room, a Bluetooth speaker and LED lighting, and next to it, on a terrace among the pine trees, a seating area and a tub of cold water for cooling down or cold plunges, prepared on request via the booking form. The sauna is shared by the two cottages, but during each session you have it all to yourselves. We heat it for the agreed time, and bathrobes and sauna towels are provided in the cottage.',
-    de: 'Die finnische Sauna ist das ganze Jahr über nutzbar und im Preis inbegriffen. Sie hat einen Umkleideraum, einen Bluetooth-Lautsprecher und LED-Beleuchtung, daneben auf einer Terrasse zwischen Kiefern einen Sitzbereich und einen Kaltwasserbottich zum Abkühlen oder Eisbaden, der auf Wunsch über das Buchungsformular vorbereitet wird. Die Sauna wird von beiden Ferienhäusern genutzt, jede Sitzung ist jedoch privat und nur für Sie. Wir heizen sie bis zur vereinbarten Uhrzeit auf, Bademäntel und Saunatücher liegen im Ferienhaus bereit.'
+    pl: 'Sauna fińska działa przez cały rok i jest bezpłatna dla gości. Ma przebieralnię, głośnik Bluetooth i oświetlenie LED, a obok, na tarasie wśród sosen, strefę wypoczynku z balią do schładzania lub morsowania. Balię przygotowujemy na życzenie zgłoszone podczas rezerwacji. Sauna jest wspólna dla dwóch domków, ale podczas sesji korzystasz z niej wyłącznie we własnym gronie. Nagrzewamy ją na umówioną godzinę, a szlafroki i ręczniki do sauny czekają w domku.',
+    en: 'The Finnish sauna is open all year round and free for guests. It has a changing room, a Bluetooth speaker and LED lighting, and next to it, on a terrace among the pine trees, a seating area and a tub of cold water for cooling down or cold plunges, prepared on request via the booking form. The sauna is shared by the two cottages, but during each session you have it all to yourselves. We heat it for the agreed time, and bathrobes and sauna towels are provided in the cottage.',
+    de: 'Die finnische Sauna ist das ganze Jahr über nutzbar und für Gäste kostenlos. Sie hat einen Umkleideraum, einen Bluetooth-Lautsprecher und LED-Beleuchtung, daneben auf einer Terrasse zwischen Kiefern einen Sitzbereich und einen Kaltwasserbottich zum Abkühlen oder Eisbaden, der auf Wunsch über das Buchungsformular vorbereitet wird. Die Sauna wird von beiden Ferienhäusern genutzt, jede Sitzung ist jedoch privat und nur für Sie. Wir heizen sie bis zur vereinbarten Uhrzeit auf, Bademäntel und Saunatücher liegen im Ferienhaus bereit.'
   },
    'section.jacuzzi_title': {
     pl: 'Prywatne jacuzzi przy domku',

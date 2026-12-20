@@ -59,8 +59,8 @@ export const faqData: Record<string, FAQCategory[]> = {
           a: 'Tak. Przy każdym domku, na tarasie, znajduje się prywatne jacuzzi z pergolą, zasłonami oraz zamykanym dachem, które chronią przed wiatrem i opadami oraz zapewniają większą prywatność podczas korzystania.',
         },
         {
-          q: 'Czy sauna jest w cenie pobytu?',
-          a: 'Tak. Korzystanie z sauny jest bezpłatne dla wszystkich gości. Obowiązuje regulamin korzystania z sauny, dostępny na miejscu oraz na naszej stronie internetowej.',
+          q: 'Czy sauna jest płatna?',
+          a: 'Nie. Sauna jest bezpłatna dla wszystkich gości. Obowiązuje regulamin korzystania z sauny, dostępny na miejscu oraz na naszej stronie internetowej.',
         },
         {
           q: 'Czy sauna jest na wyłączność?',
@@ -73,7 +73,7 @@ export const faqData: Record<string, FAQCategory[]> = {
       questions: [
         {
           q: 'Czy są jakieś dodatkowe opłaty?',
-          a: 'Nie. Korzystanie z większości udogodnień jest wliczone w cenę pobytu. Goście mogą bez dodatkowych opłat korzystać z sauny z balią do schładzania, rowerów, desek SUP (od maja do października), hamaków (w sezonie) oraz grilla. Nie pobieramy żadnych opłat za zużycie energii elektrycznej ani wody. Jedyną opcjonalną usługą dodatkowo płatną jest wynajem prywatnego jacuzzi.',
+          a: 'Nie. Sauna z balią do schładzania, rowery, deski SUP (od maja do października), hamaki (w sezonie) i grill są do dyspozycji gości bezpłatnie. Nie pobieramy opłat za energię elektryczną, wodę ani sprzątanie. Jedyną opcjonalną, dodatkowo płatną usługą jest wynajem prywatnego jacuzzi.',
         },
         {
           q: 'Jakie są godziny zameldowania i wymeldowania?',
@@ -145,8 +145,8 @@ export const faqData: Record<string, FAQCategory[]> = {
           a: 'Yes. Each cottage has a private jacuzzi on the terrace, with a pergola, curtains and a closing roof that protect you from wind and rain and give you extra privacy while you relax.',
         },
         {
-          q: 'Is the sauna included in the price?',
-          a: 'Yes. The sauna is free of charge for all guests. Sauna rules apply and are available on site and on our website.',
+          q: 'Do I have to pay for the sauna?',
+          a: 'No. The sauna is free of charge for all guests. Sauna rules apply and are available on site and on our website.',
         },
         {
           q: 'Is the sauna for private use only?',
@@ -159,7 +159,7 @@ export const faqData: Record<string, FAQCategory[]> = {
       questions: [
         {
           q: 'Are there any extra charges?',
-          a: 'No. Most facilities are included in the price of your stay. Guests can use the sauna with a cold plunge tub, bikes, SUP boards (from May to October), hammocks (in season) and the barbecue at no extra cost. We also do not charge for electricity or water usage. The only optional paid extra is the private jacuzzi rental.',
+          a: 'No. The sauna with a cold plunge tub, bikes, SUP boards (from May to October), hammocks (in season) and the barbecue are free for guests to use. We do not charge for electricity, water or cleaning. The only optional paid extra is the private jacuzzi rental.',
         },
         {
           q: 'What are the check-in and check-out times?',
@@ -231,8 +231,8 @@ export const faqData: Record<string, FAQCategory[]> = {
           a: 'Ja. Auf der Terrasse jedes Ferienhauses befindet sich ein privater Whirlpool mit Pergola, Vorhängen und verschließbarem Dach – als Schutz vor Wind und Niederschlag und für mehr Privatsphäre bei der Nutzung.',
         },
         {
-          q: 'Ist die Sauna im Preis inbegriffen?',
-          a: 'Ja. Die Nutzung der Sauna ist für alle Gäste kostenlos. Es gilt die Saunaordnung, die vor Ort sowie auf unserer Website einsehbar ist.',
+          q: 'Ist die Sauna kostenpflichtig?',
+          a: 'Nein. Die Nutzung der Sauna ist für alle Gäste kostenlos. Es gilt die Saunaordnung, die vor Ort sowie auf unserer Website einsehbar ist.',
         },
         {
           q: 'Steht die Sauna zur alleinigen Nutzung zur Verfügung?',
@@ -245,7 +245,7 @@ export const faqData: Record<string, FAQCategory[]> = {
       questions: [
         {
           q: 'Fallen zusätzliche Kosten an?',
-          a: 'Nein. Die Nutzung der meisten Angebote ist im Übernachtungspreis enthalten. Sauna mit Tauchbottich zum Abkühlen, Fahrräder, SUP-Boards (von Mai bis Oktober), Hängematten (in der Saison) und Grill stehen Ihnen ohne Aufpreis zur Verfügung. Auch für Strom- und Wasserverbrauch berechnen wir keine zusätzlichen Gebühren. Die einzige optionale Leistung gegen Aufpreis ist die Miete des privaten Whirlpools.',
+          a: 'Nein. Sauna mit Tauchbottich zum Abkühlen, Fahrräder, SUP-Boards (von Mai bis Oktober), Hängematten (in der Saison) und Grill stehen den Gästen kostenlos zur Verfügung. Für Strom, Wasser und Reinigung berechnen wir keine Gebühren. Die einzige optionale, kostenpflichtige Zusatzleistung ist die Miete des privaten Whirlpools.',
         },
         {
           q: 'Wie sind die An- und Abreisezeiten (Check-in/Check-out)?',

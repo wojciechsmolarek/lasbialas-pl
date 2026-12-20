@@ -5,7 +5,7 @@
 // Wszystkie kwoty w złotych.
 
 // Rok w nagłówku cennika.
-export const priceYear = 2026;
+export const priceYear = 2027;
 
 // ===== DOMEK – cena za dobę za cały domek (1–2 osoby) =====
 export const priceFrom4Nights = 475; // od 4 dób

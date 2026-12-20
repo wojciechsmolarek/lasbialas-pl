@@ -36,7 +36,7 @@ export type SpecialOffer = {
 // PRZYKŁADY – uzupełnij treść i ceny, a potem zmień active na true lub false aby wyłączyć
 export const specialOffers: SpecialOffer[] = [
   {
-    active: true,
+    active: false,
     showFrom: '2026-12-04',
     showUntil: '2026-12-24',
     arrival: '2026-12-23',

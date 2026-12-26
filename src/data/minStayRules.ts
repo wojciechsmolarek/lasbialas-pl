@@ -13,6 +13,7 @@
 export const minStayRules: { from: string; to: string; minNights: number }[] = [
   { from: '2027-01-03', to: '2027-01-10', minNights: 3 }, // 3 Króli
   { from: '2027-02-11', to: '2027-02-15', minNights: 3 }, // Walentynki
+  { from: '2027-04-29', to: '2027-05-03', minNights: 3 }, // Majówka
 ];
 
 // 2) JACUZZI ZIMĄ – komunikat informacyjny (nie blokuje rezerwacji)
@@ -45,4 +46,6 @@ export const packageOffers: { from: string; to: string; nights?: number }[] = [
 // Gość widzi: „Późniejsze wymeldowanie: w dniu 14 lutego wydłużamy godzinę wymeldowania do 16:00 (standardowo do 12:00).”
 export const lateCheckouts: { date: string; time: string }[] = [
   { date: '2027-02-14', time: '16:00' },
+  { date: '2027-05-03', time: '16:00' },
 ];
+

@@ -11,11 +11,8 @@
 // Przykład: { from: '2026-12-29', to: '2027-01-03', minNights: 4 }
 // = noce 29.12–2.01 (wyjazd 3.01); pobyt obejmujący którąkolwiek z nich musi mieć min. 4 doby.
 export const minStayRules: { from: string; to: string; minNights: number }[] = [
-  { from: '2026-12-03', to: '2026-12-07', minNights: 3 }, // Mikołajki
-  { from: '2026-12-23', to: '2026-12-27', minNights: 3 }, // Święta
   { from: '2027-01-03', to: '2027-01-10', minNights: 3 }, // 3 Króli
   { from: '2027-02-11', to: '2027-02-15', minNights: 3 }, // Walentynki
-
 ];
 
 // 2) JACUZZI ZIMĄ – komunikat informacyjny (nie blokuje rezerwacji)
@@ -31,12 +28,12 @@ export const jacuzziNoticePeriods: { from: string; to: string }[] = [
 // Cenę ustawiasz tylko w panelu Bookero, tutaj wpisujesz same daty.
 // to = dzień wyjazdu (ostatnia noc to dzień wcześniej).
 export const packageOffers: { from: string; to: string }[] = [
-  { from: '2026-12-23', to: '2026-12-27' }, // Święta w lesie
+  { from: '2027-01-06', to: '2027-01-10' }, // 3 Króli
 ];
 
 // 4) PÓŹNIEJSZE WYMELDOWANIE – zielony komunikat pod kalendarzem (nie blokuje rezerwacji)
 // date = dzień wyjazdu, time = godzina wymeldowania (standardowo 12:00).
-// Komunikat pojawia się TYLKO wtedy, gdy wybrany pobyt kończy się dokładnie w tym dniu.
+// Komunikat pojawia ię TYLKO wtedy, gdy wybrany pobyt kończy się dokładnie w tym dniu.
 // Jeśli gość tylko nocuje w tym dniu, a wyjeżdża później, komunikatu nie ma.
 // Gość widzi: „Późniejsze wymeldowanie: w dniu Twojego wyjazdu, 14 grudnia, możesz zostać dłużej.
 // Wymeldowanie do godz. 16:00 (standardowo do 12:00).”

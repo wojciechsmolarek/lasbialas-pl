@@ -152,7 +152,7 @@ function shortestStay(from: number, to: number) {
   return best;
 }
 
-// Przy każdym terminie zakres dób, np. „4–10 sty · 3–6 nocy” (od najkrótszego możliwego pobytu do całego terminu).
+// Przy każdym terminie zakres dób, np. „4–10 sty” + obok „3–6 nocy” (od najkrótszego możliwego pobytu do całego terminu).
 // Gdy da się zarezerwować tylko cały termin, sama liczba, np. „2 noce”. Terminów, których nie da się zarezerwować, nie pokazujemy.
 function buildRanges(list: string[][]) {
   const out: { label: string; nights: string }[] = [];
@@ -248,7 +248,10 @@ const boxClass = 'flex-[0_0_49%] max-[1367px]:flex-[0_0_100%] max-[1367px]:w-ful
           <span class="flex flex-wrap justify-end gap-1.5">
             {c.ranges.length > 0
               ? c.ranges.map((r) => (
-                  <span class="inline-block rounded-full bg-[#E8F2EA] text-[#2F6940] text-[0.85rem] px-3 py-1 whitespace-nowrap">{r.label} · {r.nights}</span>
+                  <span class="inline-flex items-center gap-1.5 whitespace-nowrap">
+                    <span class="inline-block rounded-full bg-[#E8F2EA] text-[#2F6940] text-[0.85rem] px-3 py-1">{r.label}</span>
+                    <span class="text-[0.8rem] text-[#666]">{r.nights}</span>
+                  </span>
                 ))
               : <span class="text-[0.9rem] text-[#666]">{t.none}</span>}
           </span>

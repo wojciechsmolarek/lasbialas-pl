@@ -10,6 +10,8 @@
 // arrivalLatest – opcjonalnie: najpóźniejszy możliwy przyjazd przy elastycznym terminie
 //              (arrival = najwcześniejszy przyjazd, departure = wyjazd dla najwcześniejszego przyjazdu)
 // price      – cena w zł; priceNote – za co jest cena (np. za cały pobyt, domek 1–2 os.)
+// jacuzziPrice   – opcjonalnie: cena jacuzzi na cały pobyt; pod ceną pokaże się też suma „Razem z jacuzzi”
+// jacuzziRegular – opcjonalnie: zwykła cena jacuzzi, pokaże się przekreślona
 // title, description, included – teksty w PL / EN / DE
 // whatsapp   – gotowa wiadomość, która otworzy się gościowi w WhatsAppie
 
@@ -26,6 +28,8 @@ export type SpecialOffer = {
   arrivalLatest?: string;
   departure: string;
   price: number;
+  jacuzziPrice?: number;
+  jacuzziRegular?: number;
   priceNote: T;
   title: T;
   description: T;
@@ -33,37 +37,26 @@ export type SpecialOffer = {
   whatsapp: T;
 };
 
+// Oferty – zmień active na true lub false aby włączyć lub wyłączyć
+export const specialOffers: SpecialOffer[] = [
   {
     active: true,
     showFrom: '2026-12-26',
     showUntil: '2027-01-05',
     arrival: '2027-01-06',
     departure: '2027-01-10',
-    price: 1780, // ← WPISZ CENĘ ZA POBYT
-    jacuzziPrice: 490,
-    jacuzziRegular: 580,
-    priceNote: { pl: 'za cały pobyt (domek, 1–2 os.)', en: 'for the whole stay (cottage, 1–2 guests)', de: 'für den gesamten Aufenthalt (Ferienhaus, 1–2 Pers.)' },
-    title: { pl: 'Trzech Króli w lesie', en: 'Epiphany break in the forest', de: 'Dreikönigstage im Wald' },
-      {
-    active: true,
-    showFrom: '2026-12-26',
-    showUntil: '2027-01-05',
-    arrival: '2027-01-06',
-    departure: '2027-01-10',
-    price: 0, // ← WPISZ CENĘ ZA POBYT
-    jacuzziPrice: 490,
-    jacuzziRegular: 580,
+    price: 2270,
     priceNote: { pl: 'za cały pobyt (domek, 1–2 os.)', en: 'for the whole stay (cottage, 1–2 guests)', de: 'für den gesamten Aufenthalt (Ferienhaus, 1–2 Pers.)' },
     title: { pl: 'Długi weekend Trzech Króli', en: 'Epiphany long weekend', de: 'Langes Dreikönigswochenende' },
     description: {
-      pl: 'Cztery noce w lesie, od środy do niedzieli: cisza, sauna z balią i zimowe spacery po Puszczy Noteckiej. Do pobytu możesz dobrać jacuzzi w niższej cenie.',
-      en: 'Four nights in the forest, Wednesday to Sunday: peace and quiet, a sauna with a cold plunge tub and winter walks in the Noteć Forest. You can add the jacuzzi at a reduced price.',
-      de: 'Vier Nächte im Wald, von Mittwoch bis Sonntag: Ruhe, Sauna mit Kaltwasserbottich und Winterspaziergänge in der Puszcza Notecka. Den Whirlpool können Sie zum reduzierten Preis dazubuchen.',
+      pl: 'Cztery noce w lesie, od środy do niedzieli: cisza, prywatne jacuzzi, sauna z balią i zimowe spacery po Puszczy Noteckiej.',
+      en: 'Four nights in the forest, Wednesday to Sunday: peace and quiet, a private jacuzzi, a sauna with a cold plunge tub and winter walks in the Noteć Forest.',
+      de: 'Vier Nächte im Wald, von Mittwoch bis Sonntag: Ruhe, privater Whirlpool, Sauna mit Kaltwasserbottich und Winterspaziergänge in der Puszcza Notecka.',
     },
     included: {
-      pl: ['możliwość ustalenia wcześniejszego zameldowania i późniejszego wymeldowania', 'sauna fińska z balią'],
-      en: ['early check-in and late check-out by arrangement', 'Finnish sauna with cold plunge tub'],
-      de: ['früher Check-in und später Check-out nach Absprache', 'finnische Sauna mit Kaltwasserbottich'],
+      pl: ['prywatne jacuzzi przez cały pobyt', 'możliwość ustalenia wcześniejszego zameldowania i późniejszego wymeldowania', 'sauna fińska z balią'],
+      en: ['private jacuzzi for the whole stay', 'early check-in and late check-out by arrangement', 'Finnish sauna with cold plunge tub'],
+      de: ['privater Whirlpool für den gesamten Aufenthalt', 'früher Check-in und später Check-out nach Absprache', 'finnische Sauna mit Kaltwasserbottich'],
     },
     whatsapp: {
       pl: 'Dzień dobry, interesuje mnie oferta „Długi weekend Trzech Króli” (6–10 stycznia).',

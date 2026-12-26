@@ -313,15 +313,16 @@ const ogLocale = { pl: 'pl_PL', en: 'en_GB', de: 'de_DE' }[lang];
     <!-- Reguły formularza w wybranych terminach (src/data/minStayRules.ts):
          1) minimalny pobyt: komunikat pod kalendarzem i blokada przejścia dalej, gdy pobyt jest za krótki;
          2) jacuzzi zimą: komunikat informacyjny pod polem jacuzzi (bez blokady);
-         3) pakiety z jacuzzi w cenie: zielony komunikat pod kalendarzem (bez blokady). -->
+         3) pakiety z jacuzzi w cenie: zielony komunikat pod kalendarzem (bez blokady) – potwierdzenie, gdy gość wybrał
+            termin pakietu, albo podpowiedź z terminami, gdy jego pobyt zahacza o okres pakietu, ale daty są inne;
+         4) późniejsze wymeldowanie: zielony komunikat, gdy dzień wyjazdu = wskazana data. -->
     <script is:inline define:vars={{ minStayRules, jacuzziNoticePeriods, packageOffers, lateCheckouts, lang }}>
       (function () {
         var DAY = 86400000;
         function toUTC(s) { var p = s.split('-'); return Date.UTC(+p[0], +p[1] - 1, +p[2]); }
         var rules = minStayRules.map(function (r) { return { from: toUTC(r.from), to: toUTC(r.to), min: r.minNights }; });
         var jacuzziPeriods = jacuzziNoticePeriods.map(function (r) { return { from: toUTC(r.from), to: toUTC(r.to) }; });
-        var packages = packageOffers.map(function (r) { return { from: toUTC(r.from), to: toUTC(r.to) }; });
-        if (!rules.length && !jacuzziPeriods.length && !packages.length) return;
+        if (!rules.length && !jacuzziPeriods.length && !packageOffers.length && !lateCheckouts.length) return;
 
         // Miesiące z nagłówka kalendarza Bookero (PL / EN / DE), po pierwszych 3 literach.
         var MONTHS = { sty:0, jan:0, lut:1, feb:1, mar:2, 'mär':2, kwi:3, apr:3, maj:4, may:4, mai:4, cze:5, jun:5,
@@ -352,13 +353,57 @@ const ogLocale = { pl: 'pl_PL', en: 'en_GB', de: 'de_DE' }[lang];
         // Pakiet z jacuzzi w cenie: zielona, pozytywna informacja pod kalendarzem.
         var PKG_STYLE = 'margin:12px 0;padding:10px 14px;border-left:4px solid #2F6940;background:#E8F2EA;color:#272727;font-size:14px;line-height:1.5;border-radius:5px;';
         var PKG_ICON = '<span aria-hidden="true" style="display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;margin-right:6px;border-radius:50%;background:#2F6940;color:#fff;font-size:12px;font-weight:700;vertical-align:-3px;">✓</span>';
-        // Komunikat uniwersalny: bez nazwy oferty, dat i ceny (cenę liczy Bookero)
-        var PKG_TEXT = {
-          pl: 'W wybranym okresie obowiązuje oferta specjalna, która obejmuje korzystanie z prywatnego jacuzzi. Jeśli wybierzesz poniżej „Chcę wynająć jacuzzi”, cena nie ulegnie zmianie.',
-          en: 'A special offer applies to the selected dates and includes the use of the private jacuzzi. If you select jacuzzi rental below, the price will not change.',
-          de: 'Für den gewählten Zeitraum gilt ein Sonderangebot, das die Nutzung des privaten Whirlpools umfasst. Wenn Sie unten die Whirlpool-Miete auswählen, ändert sich der Preis nicht.'
-        };
-        function packageHtml() { return PKG_ICON + (PKG_TEXT[lang] || PKG_TEXT.pl); }
+        var PKG_INFO_ICON = '<span aria-hidden="true" style="display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;margin-right:6px;border-radius:50%;background:#2F6940;color:#fff;font-size:12px;font-weight:700;vertical-align:-3px;">i</span>';
+        // Terminy pakietu: każdy przyjazd od „from”, przy którym pobyt (nights) kończy się najpóźniej w dniu „to”.
+        var packages = packageOffers.map(function (r) {
+          var from = toUTC(r.from), to = toUTC(r.to);
+          var n = r.nights || Math.round((to - from) / DAY);
+          var opts = [];
+          for (var a = from; a + n * DAY <= to; a += DAY) opts.push(a);
+          if (!opts.length) { opts = [from]; n = Math.round((to - from) / DAY); }
+          return { from: from, to: to, nights: n, opts: opts };
+        });
+        function monName(m) { return lang === 'en' ? MON_EN[m] : lang === 'de' ? MON_DE[m] : MON_PL[m]; }
+        function dayMon(t) { var d = new Date(t); return d.getUTCDate() + (lang === 'de' ? '. ' : ' ') + monName(d.getUTCMonth()); }
+        // Termin, np. „6–10 stycznia” / „6–10 January” / „6.–10. Januar”
+        function rangeText(a, b) {
+          var da = new Date(a), db = new Date(b);
+          if (da.getUTCMonth() !== db.getUTCMonth()) return dayMon(a) + ' – ' + dayMon(b);
+          return da.getUTCDate() + (lang === 'de' ? '.–' + db.getUTCDate() + '. ' : '–' + db.getUTCDate() + ' ') + monName(db.getUTCMonth());
+        }
+        function joinOr(arr) {
+          if (arr.length < 2) return arr[0] || '';
+          return arr.slice(0, -1).join(', ') + (lang === 'en' ? ' or ' : lang === 'de' ? ' oder ' : ' lub ') + arr[arr.length - 1];
+        }
+        // Dni przyjazdu, np. „5 lub 6 stycznia” / „5 or 6 January” / „5. oder 6. Januar”
+        function arrivalsText(opts) {
+          var m = new Date(opts[0]).getUTCMonth();
+          var same = opts.every(function (t) { return new Date(t).getUTCMonth() === m; });
+          if (!same) return joinOr(opts.map(dayMon));
+          return joinOr(opts.map(function (t) { return new Date(t).getUTCDate() + (lang === 'de' ? '.' : ''); })) + ' ' + monName(m);
+        }
+        function nightsWord(n) {
+          if (lang === 'en') return n === 1 ? 'night' : 'nights';
+          if (lang === 'de') return n === 1 ? 'Nacht' : 'Nächte';
+          return n === 1 ? 'dobę' : nightsPl(n);
+        }
+        // exact = true: gość wybrał dokładnie jeden z terminów pakietu (potwierdzenie).
+        // exact = false: pobyt zahacza o okres pakietu, ale daty są inne (podpowiedź, jak skorzystać z oferty).
+        function packageHtml(p, exact) {
+          var n = p.nights;
+          if (exact) {
+            var r = '<strong>' + rangeText(arrival, arrival + n * DAY) + '</strong>';
+            if (lang === 'en') return PKG_ICON + 'A special offer applies to your dates, ' + r + ', and includes the use of the private jacuzzi. If you select jacuzzi rental below, the price will not change.';
+            if (lang === 'de') return PKG_ICON + 'Für Ihren Aufenthalt, ' + r + ', gilt ein Sonderangebot, das die Nutzung des privaten Whirlpools umfasst. Wenn Sie unten die Whirlpool-Miete auswählen, ändert sich der Preis nicht.';
+            return PKG_ICON + 'W Twoim terminie, ' + r + ', obowiązuje oferta specjalna, która obejmuje korzystanie z prywatnego jacuzzi. Jeśli wybierzesz poniżej „Chcę wynająć jacuzzi”, cena nie ulegnie zmianie.';
+          }
+          var many = p.opts.length > 1;
+          var list = joinOr(p.opts.map(function (a) { return '<strong>' + rangeText(a, a + n * DAY) + '</strong>'; }));
+          var arr = arrivalsText(p.opts);
+          if (lang === 'en') return PKG_INFO_ICON + 'A special offer including the use of the private jacuzzi is available for ' + list + '. To take advantage of it, choose arrival on ' + arr + ' and ' + n + ' ' + nightsWord(n) + '.';
+          if (lang === 'de') return PKG_INFO_ICON + (many ? 'Für die Zeiträume ' : 'Für den Zeitraum ') + list + ' gibt es ein Sonderangebot, das die Nutzung des privaten Whirlpools umfasst. Um es zu nutzen, wählen Sie die Anreise am ' + arr + ' und ' + n + ' ' + nightsWord(n) + '.';
+          return PKG_INFO_ICON + (many ? 'W terminach ' : 'W terminie ') + list + ' dostępna jest oferta specjalna, która obejmuje korzystanie z prywatnego jacuzzi. Aby z niej skorzystać, wybierz przyjazd ' + arr + ' i ' + n + ' ' + nightsWord(n) + '.';
+        }
 
         // 4) Późniejsze wymeldowanie w wybranym dniu wyjazdu
         var lates = lateCheckouts.map(function (r) { return { date: toUTC(r.date), time: r.time }; });
@@ -468,10 +513,19 @@ const ogLocale = { pl: 'pl_PL', en: 'en_GB', de: 'de_DE' }[lang];
             violated ? minStayText(violated) : '', false);
 
           // 3) pakiet z jacuzzi w cenie (pod komunikatem o minimum, jeśli jest)
-          var pkg = dep !== null && packages.some(function (p) { return overlaps(dep, p); });
+          var pkgMsg = '';
+          if (dep !== null) {
+            var exactP = null, nearP = null;
+            packages.forEach(function (p) {
+              if (!overlaps(dep, p)) return;
+              if (nights === p.nights && p.opts.indexOf(arrival) !== -1) exactP = p;
+              else if (!nearP) nearP = p;
+            });
+            pkgMsg = exactP ? packageHtml(exactP, true) : nearP ? packageHtml(nearP, false) : '';
+          }
           place('lb-package-msg',
             document.getElementById('lb-minstay-msg') || document.querySelector('#bookero-plugin .calendar-wrapper') || document.querySelector('#bookero-plugin .submit-section'),
-            pkg ? packageHtml() : '', true);
+            pkgMsg, true);
 
           // 4) późniejsze wymeldowanie: tylko gdy dzień wyjazdu = wskazana data
           var late = null;

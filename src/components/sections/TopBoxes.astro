@@ -2,6 +2,7 @@
 import type { ImageMetadata } from 'astro';
 import { updated, minNights, d1, d2 } from '../../data/availability';
 import { priceFrom } from '../../data/pricing';
+import { minStayRules } from '../../data/minStayRules';
 import jacuzziImg from '../../assets/foto/lasbialas-jacuzzi3.webp';
 import saunaImg from '../../assets/foto/lasbialas7.webp';
 import baliaImg from '../../assets/foto/balia.jpg';
@@ -132,15 +133,38 @@ function nightsLabel(n: number) {
 // „Dziś” liczone w czasie polskim (nocne wdrożenie startuje, gdy w UTC jest jeszcze poprzedni dzień).
 const today = parseDate(new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Warsaw' }).format(new Date()));
 
+// Najkrótszy możliwy pobyt w wolnym terminie: domyślne minimum (minNights) albo dłuższe z src/data/minStayRules.ts,
+// jeśli pobyt obejmuje noc z okresu z dłuższym minimum. null = w tym terminie nie da się zarezerwować żadnego pobytu.
+const DAY = 86400000;
+const stayRules = minStayRules.map((r) => ({ from: parseDate(r.from).getTime(), to: parseDate(r.to).getTime(), min: r.minNights }));
+function requiredMin(a: number, b: number) {
+  let m = Number(minNights);
+  for (const r of stayRules) if (a < r.to && b > r.from && r.min > m) m = r.min;
+  return m;
+}
+function shortestStay(from: number, to: number) {
+  let best: number | null = null;
+  for (let s = from; s < to; s += DAY) {
+    for (let n = Number(minNights); s + n * DAY <= to; n++) {
+      if (n >= requiredMin(s, s + n * DAY)) { if (best === null || n < best) best = n; break; }
+    }
+  }
+  return best;
+}
+
+// Przy każdym terminie zakres dób, np. „4–10 sty · 3–6 nocy” (od najkrótszego możliwego pobytu do całego terminu).
+// Gdy da się zarezerwować tylko cały termin, sama liczba, np. „2 noce”. Terminów, których nie da się zarezerwować, nie pokazujemy.
 function buildRanges(list: string[][]) {
   const out: { label: string; nights: string }[] = [];
   for (const pair of list) {
     let from = parseDate(pair[0]);
     const to = parseDate(pair[1]);
     if (from < today) from = today;
-    const nights = Math.round((to.getTime() - from.getTime()) / 86400000);
+    const nights = Math.round((to.getTime() - from.getTime()) / DAY);
     if (nights < 1) continue;
-    out.push({ label: formatRange(from, to), nights: nightsLabel(nights) });
+    const shortest = shortestStay(from.getTime(), to.getTime());
+    if (shortest === null) continue;
+    out.push({ label: formatRange(from, to), nights: shortest < nights ? shortest + '–' + nightsLabel(nights) : nightsLabel(nights) });
   }
   return out;
 }

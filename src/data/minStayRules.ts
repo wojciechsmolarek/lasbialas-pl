@@ -23,20 +23,26 @@ export const jacuzziNoticePeriods: { from: string; to: string }[] = [
 ];
 
 // 3) PAKIETY Z JACUZZI W CENIE – zielony komunikat pod kalendarzem (nie blokuje rezerwacji)
-// Gdy wybrany pobyt obejmuje choć jedną noc z takiego okresu, gość widzi komunikat:
-// „W wybranym okresie obowiązuje oferta specjalna, która obejmuje korzystanie z prywatnego jacuzzi…”
+// from   = najwcześniejszy dzień przyjazdu
+// to     = najpóźniejszy dzień wyjazdu
+// nights = liczba dób pakietu (opcjonalnie; bez niej pakiet to jeden termin from–to)
+// Przykłady:
+//   { from: '2027-01-06', to: '2027-01-10' }            = jeden termin: 6–10.01 (4 doby)
+//   { from: '2027-01-05', to: '2027-01-10', nights: 4 } = dwa terminy do wyboru: 5–9.01 i 6–10.01
+// Gość, który wybrał dokładnie termin pakietu, widzi potwierdzenie:
+//   „W Twoim terminie, 6–10 stycznia, obowiązuje oferta specjalna, która obejmuje korzystanie z prywatnego jacuzzi…”
+// Gość, którego pobyt obejmuje choć jedną noc z okresu pakietu, ale ma inne daty (np. 5–8.01 albo 6–9.01), widzi podpowiedź:
+//   „W terminie 6–10 stycznia dostępna jest oferta specjalna… Aby z niej skorzystać, wybierz przyjazd 6 stycznia i 4 doby.”
 // Cenę ustawiasz tylko w panelu Bookero, tutaj wpisujesz same daty.
-// to = dzień wyjazdu (ostatnia noc to dzień wcześniej).
-export const packageOffers: { from: string; to: string }[] = [
+export const packageOffers: { from: string; to: string; nights?: number }[] = [
   { from: '2027-01-06', to: '2027-01-10' }, // 3 Króli
 ];
 
 // 4) PÓŹNIEJSZE WYMELDOWANIE – zielony komunikat pod kalendarzem (nie blokuje rezerwacji)
 // date = dzień wyjazdu, time = godzina wymeldowania (standardowo 12:00).
-// Komunikat pojawia ię TYLKO wtedy, gdy wybrany pobyt kończy się dokładnie w tym dniu.
+// Komunikat pojawia się TYLKO wtedy, gdy wybrany pobyt kończy się dokładnie w tym dniu.
 // Jeśli gość tylko nocuje w tym dniu, a wyjeżdża później, komunikatu nie ma.
-// Gość widzi: „Późniejsze wymeldowanie: w dniu Twojego wyjazdu, 14 grudnia, możesz zostać dłużej.
-// Wymeldowanie do godz. 16:00 (standardowo do 12:00).”
+// Gość widzi: „Późniejsze wymeldowanie: w dniu 14 lutego wydłużamy godzinę wymeldowania do 16:00 (standardowo do 12:00).”
 export const lateCheckouts: { date: string; time: string }[] = [
   { date: '2027-02-14', time: '16:00' },
 ];

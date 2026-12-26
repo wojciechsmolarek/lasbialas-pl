@@ -81,7 +81,8 @@ const offers = position === offersPosition
         const nights = Math.round((d.getTime() - a.getTime()) / 86400000);
         // Elastyczny przyjazd: kilka terminów do wyboru, każdy z tą samą liczbą nocy,
         // np. „czw 3 – nd 6 gru” i „pt 4 – pn 7 gru” z podpisem „3 noce, do wyboru”.
-        let dates = formatRange(a, d) + ' · ' + nightsLabel(nights);
+        let dates = formatRange(a, d);
+        const nightsText = nightsLabel(nights);
         let options: string[] = [];
         if (o.arrivalLatest) {
           const aLast = parseDate(o.arrivalLatest);
@@ -93,6 +94,7 @@ const offers = position === offersPosition
         return {
           ...o,
           dates,
+          nightsText,
           options,
           waHref: 'https://wa.me/48660194187?text=' + encodeURIComponent(o.whatsapp[lang]),
         };
@@ -113,13 +115,16 @@ const checkIcon = '<svg aria-hidden="true" width="14" height="14" viewBox="0 0 2
         <p class="text-[0.95rem] text-[#555] leading-[1.5] mb-3">{o.description[lang]}</p>
 
         {o.options.length === 0 ? (
-          <span class="self-start inline-flex items-center gap-1.5 rounded-full bg-[#E8F2EA] text-[#2F6940] text-[0.95rem] font-medium px-3.5 py-1.5 mb-4">
-            <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 11h18"/></svg>
-            {o.dates}
-          </span>
+          <div class="self-start inline-flex items-center gap-2 mb-4 whitespace-nowrap">
+            <span class="inline-flex items-center gap-1.5 rounded-full bg-[#E8F2EA] text-[#2F6940] text-[0.95rem] font-medium px-3.5 py-1.5">
+              <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 11h18"/></svg>
+              {o.dates}
+            </span>
+            <span class="text-[0.9rem] text-[#555]">{o.nightsText}</span>
+          </div>
         ) : (
           <div class="mb-4">
-            <p class="text-[0.9rem] text-[#555] mb-1.5">{o.dates}</p>
+            <p class="text-[0.9rem] text-[#555] mb-1.5">{o.dates.replace(/:$/, '')} · {o.nightsText}:</p>
             <div class="flex flex-wrap gap-2">
               {o.options.map((opt) => (
                 <span class="inline-flex items-center gap-1.5 rounded-full bg-[#E8F2EA] text-[#2F6940] text-[0.95rem] font-medium px-3.5 py-1.5 whitespace-nowrap">

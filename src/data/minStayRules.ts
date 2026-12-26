@@ -22,8 +22,7 @@ export const minStayRules: { from: string; to: string; minNights: number }[] = [
 // Gdy pobyt obejmuje taki okres, a w polu jacuzzi wybrano wynajem lub decyzję przed przyjazdem,
 // pod polem pojawia się informacja o możliwej niedostępności przy silnych mrozach.
 export const jacuzziNoticePeriods: { from: string; to: string }[] = [
-  { from: '2026-12-27', to: '2026-12-31' }, // grudzień
-  { from: '2027-01-01', to: '2027-02-28' }, // Zima
+  { from: '2027-01-11', to: '2027-02-28' }, // Zima
 ];
 
 // 3) PAKIETY Z JACUZZI W CENIE – zielony komunikat pod kalendarzem (nie blokuje rezerwacji)

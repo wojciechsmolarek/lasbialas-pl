@@ -33,32 +33,42 @@ export type SpecialOffer = {
   whatsapp: T;
 };
 
-// PRZYKŁADY – uzupełnij treść i ceny, a potem zmień active na true lub false aby wyłączyć
-export const specialOffers: SpecialOffer[] = [
   {
-    active: false,
-    showFrom: '2026-12-04',
-    showUntil: '2026-12-24',
-    arrival: '2026-12-23',
-    arrivalLatest: '2026-12-24',
-    departure: '2026-12-26',
-    price: 1860,
+    active: true,
+    showFrom: '2026-12-26',
+    showUntil: '2027-01-05',
+    arrival: '2027-01-06',
+    departure: '2027-01-10',
+    price: 1780, // ← WPISZ CENĘ ZA POBYT
+    jacuzziPrice: 490,
+    jacuzziRegular: 580,
     priceNote: { pl: 'za cały pobyt (domek, 1–2 os.)', en: 'for the whole stay (cottage, 1–2 guests)', de: 'für den gesamten Aufenthalt (Ferienhaus, 1–2 Pers.)' },
-    title: { pl: 'Święta w lesie', en: 'Christmas in the forest', de: 'Weihnachten im Wald' },
+    title: { pl: 'Trzech Króli w lesie', en: 'Epiphany break in the forest', de: 'Dreikönigstage im Wald' },
+      {
+    active: true,
+    showFrom: '2026-12-26',
+    showUntil: '2027-01-05',
+    arrival: '2027-01-06',
+    departure: '2027-01-10',
+    price: 0, // ← WPISZ CENĘ ZA POBYT
+    jacuzziPrice: 490,
+    jacuzziRegular: 580,
+    priceNote: { pl: 'za cały pobyt (domek, 1–2 os.)', en: 'for the whole stay (cottage, 1–2 guests)', de: 'für den gesamten Aufenthalt (Ferienhaus, 1–2 Pers.)' },
+    title: { pl: 'Długi weekend Trzech Króli', en: 'Epiphany long weekend', de: 'Langes Dreikönigswochenende' },
     description: {
-      pl: 'Trzy spokojne świąteczne noce w domku z sauną i prywatnym jacuzzi, otoczonym lasami Puszczy Noteckiej.',
-      en: 'Three peaceful Christmas nights in a cottage with a sauna and private jacuzzi, surrounded by the Noteć Forest.',
-      de: 'Drei ruhige Weihnachtsnächte im Ferienhaus mit Sauna und privatem Whirlpool, umgeben von den Wäldern der Puszcza Notecka.',
+      pl: 'Cztery noce w lesie, od środy do niedzieli: cisza, sauna z balią i zimowe spacery po Puszczy Noteckiej. Do pobytu możesz dobrać jacuzzi w niższej cenie.',
+      en: 'Four nights in the forest, Wednesday to Sunday: peace and quiet, a sauna with a cold plunge tub and winter walks in the Noteć Forest. You can add the jacuzzi at a reduced price.',
+      de: 'Vier Nächte im Wald, von Mittwoch bis Sonntag: Ruhe, Sauna mit Kaltwasserbottich und Winterspaziergänge in der Puszcza Notecka. Den Whirlpool können Sie zum reduzierten Preis dazubuchen.',
     },
     included: {
-      pl: ['prywatne jacuzzi przez cały pobyt', 'sauna fińska z balią', 'późne wymeldowanie do 18:00'],
-      en: ['private jacuzzi for the whole stay', 'Finnish sauna with cold plunge tub', 'late check-out until 6 pm'],
-      de: ['privater Whirlpool für den gesamten Aufenthalt', 'finnische Sauna mit Kaltwasserbottich', 'später Check-out bis 18 Uhr'],
+      pl: ['możliwość ustalenia wcześniejszego zameldowania i późniejszego wymeldowania', 'sauna fińska z balią'],
+      en: ['early check-in and late check-out by arrangement', 'Finnish sauna with cold plunge tub'],
+      de: ['früher Check-in und später Check-out nach Absprache', 'finnische Sauna mit Kaltwasserbottich'],
     },
-      whatsapp: {
-      pl: 'Dzień dobry, interesuje mnie oferta „Święta w lesie” (przyjazd 23 lub 24 grudnia).',
-      en: 'Hello, I am interested in the "Christmas in the forest" offer (arrival 23 or 24 December).',
-      de: 'Guten Tag, ich interessiere mich für das Angebot „Weihnachten im Wald“ (Anreise 23. oder 24. Dezember).',
+    whatsapp: {
+      pl: 'Dzień dobry, interesuje mnie oferta „Długi weekend Trzech Króli” (6–10 stycznia).',
+      en: 'Hello, I am interested in the "Epiphany long weekend" offer (6–10 January).',
+      de: 'Guten Tag, ich interessiere mich für das Angebot „Langes Dreikönigswochenende“ (6.–10. Januar).',
     },
   },
   {

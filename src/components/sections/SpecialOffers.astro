@@ -11,9 +11,9 @@ interface Props {
 const { lang, position } = Astro.props;
 
 const t = {
-  pl: { tag: 'Oferta specjalna', included: 'W cenie:', call: 'Zadzwoń', whatsapp: 'Napisz na WhatsApp', currency: 'zł', choose: 'do wyboru', online: 'lub zarezerwuj online' },
-  en: { tag: 'Special offer', included: 'Included:', call: 'Call', whatsapp: 'Message on WhatsApp', currency: 'PLN', choose: 'choose one', online: 'or book online' },
-  de: { tag: 'Sonderangebot', included: 'Im Preis enthalten:', call: 'Anrufen', whatsapp: 'Per WhatsApp schreiben', currency: 'PLN', choose: 'zur Auswahl', online: 'oder online buchen' },
+  pl: { tag: 'Oferta specjalna', included: 'W cenie:', call: 'Zadzwoń', whatsapp: 'Napisz na WhatsApp', currency: 'zł', choose: 'do wyboru', online: 'lub zarezerwuj online', jacuzzi: 'Opcjonalnie jacuzzi na cały pobyt', total: 'Razem z jacuzzi' },
+  en: { tag: 'Special offer', included: 'Included:', call: 'Call', whatsapp: 'Message on WhatsApp', currency: 'PLN', choose: 'choose one', online: 'or book online', jacuzzi: 'Optional jacuzzi for the whole stay', total: 'Total with jacuzzi' },
+  de: { tag: 'Sonderangebot', included: 'Im Preis enthalten:', call: 'Anrufen', whatsapp: 'Per WhatsApp schreiben', currency: 'PLN', choose: 'zur Auswahl', online: 'oder online buchen', jacuzzi: 'Optional: Whirlpool für den gesamten Aufenthalt', total: 'Gesamt mit Whirlpool' },
 }[lang];
 
 const monthNames = {
@@ -108,7 +108,7 @@ const checkIcon = '<svg aria-hidden="true" width="14" height="14" viewBox="0 0 2
     {offers.map((o) => (
       <article data-offer data-show-from={o.showFrom} data-show-until={o.showUntil} class={cardClass + ' max-[768px]:mb-[20px]'}>
         <div class="lb-offer-main flex flex-col">
-        <span class="self-start inline-block rounded-[4px] bg-[#FBEFE6] text-[#A34C0C] text-[0.8rem] font-semibold px-2.5 py-1">{t.tag}</span>
+        <span class="self-start inline-block rounded-[4px] bg-[#FBEFE6] text-[#B5550E] text-[0.8rem] font-semibold px-2.5 py-1">{t.tag}</span>
         <h2 class="text-[1.4rem] font-semibold text-brand-black mt-3 mb-1">{o.title[lang]}</h2>
         <p class="text-[0.95rem] text-[#555] leading-[1.5] mb-3">{o.description[lang]}</p>
 
@@ -134,6 +134,17 @@ const checkIcon = '<svg aria-hidden="true" width="14" height="14" viewBox="0 0 2
         <div class="border-t border-[#e5e5e5] pt-3">
           <p class="text-brand-black leading-[1.2]"><span class="text-[1.8rem] font-semibold">{formatPrice(o.price)} {t.currency}</span></p>
           <p class="text-[0.85rem] text-[#555] mt-1">{o.priceNote[lang]}</p>
+          {o.jacuzziPrice && (
+            <>
+              <p class="text-[0.95rem] text-[#272727] mt-2">
+                {t.jacuzzi}: <span class="font-semibold text-brand-black">+{formatPrice(o.jacuzziPrice)} {t.currency}</span>
+                {o.jacuzziRegular && <s class="text-[#888] ml-1">{formatPrice(o.jacuzziRegular)} {t.currency}</s>}
+              </p>
+              <p class="text-[0.95rem] text-[#272727] mt-1">
+                {t.total}: <span class="font-semibold text-brand-black">{formatPrice(o.price + o.jacuzziPrice)} {t.currency}</span>
+              </p>
+            </>
+          )}
         </div>
         </div>
 

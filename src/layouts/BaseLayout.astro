@@ -328,6 +328,8 @@ const ogLocale = { pl: 'pl_PL', en: 'en_GB', de: 'de_DE' }[lang];
         var MONTHS = { sty:0, jan:0, lut:1, feb:1, mar:2, 'mär':2, kwi:3, apr:3, maj:4, may:4, mai:4, cze:5, jun:5,
           lip:6, jul:6, sie:7, aug:7, wrz:8, sep:8, 'paź':9, oct:9, okt:9, lis:10, nov:10, gru:11, dec:11, dez:11 };
 
+        var LOOKALIKE = { 'а': 'a', 'е': 'e', 'о': 'o', 'р': 'p', 'с': 'c', 'у': 'y', 'х': 'x', 'і': 'i', 'к': 'k', 'м': 'm', 'т': 't', 'ј': 'j' };
+
         var BOX_STYLE = 'margin:12px 0;padding:10px 14px;border-left:4px solid #B5550E;background:#FBEFE6;color:#272727;font-size:14px;line-height:1.5;border-radius:5px;';
         var LINK_STYLE = 'color:#2F6940;font-weight:600;text-decoration:underline;';
         var TEL = '<a href="tel:+48789773285" style="' + LINK_STYLE + '">';
@@ -456,10 +458,12 @@ const ogLocale = { pl: 'pl_PL', en: 'en_GB', de: 'de_DE' }[lang];
           var nav = document.querySelector('#bookero-plugin .calendar-nav-month');
           if (!cell || !nav) return;
           var day = parseInt(cell.textContent, 10);
-          var txt = nav.textContent.trim().toLowerCase();
+          // Bookero w niektórych nazwach miesięcy ma cyrylickie litery (np. „Mаj” z cyrylickim „а”), zamieniamy je na łacińskie.
+          var txt = nav.textContent.trim().toLowerCase().replace(/[аеорсухікмтј]/g, function (c) { return LOOKALIKE[c]; });
           var year = parseInt((txt.match(/\d{4}/) || [])[0], 10);
           var month = MONTHS[txt.slice(0, 3)];
-          if (day && year && month !== undefined) arrival = Date.UTC(year, month, day);
+          // Nierozpoznany miesiąc: zerujemy przyjazd, żeby nie liczyć terminów od poprzednio wybranej daty.
+          arrival = (day && year && month !== undefined) ? Date.UTC(year, month, day) : null;
         }
         function readNights() {
           var el = document.getElementById('bookero-plugin-days-number');
